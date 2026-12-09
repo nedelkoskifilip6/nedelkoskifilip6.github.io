@@ -14,7 +14,7 @@ body {
   color: #f3f5f7 !important;
 }
 
-.hero-stage > img {
+.hero-stage picture > img {
   object-position: center 57% !important;
 }
 
@@ -121,7 +121,7 @@ footer {
 }
 
 @media (max-width: 760px) {
-  .hero-stage > img {
+  .hero-stage picture > img {
     object-position: 68% center !important;
   }
 
