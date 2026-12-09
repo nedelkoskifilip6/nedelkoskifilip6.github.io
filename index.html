@@ -23,96 +23,144 @@
         font-display: swap;
       }
       * { box-sizing: border-box; }
-      html { background: #000; color: #fff; color-scheme: dark; }
+      html { background: #101214; color: #f7f5ef; color-scheme: dark; }
       body {
         margin: 0;
         min-height: 100vh;
         min-height: 100dvh;
         display: grid;
         place-items: center;
-        padding: 2rem 1.25rem;
+        padding: 2.5rem 1.25rem;
         font-family: "DM Sans", Arial, sans-serif;
         -webkit-font-smoothing: antialiased;
       }
-      button, a { -webkit-tap-highlight-color: transparent; }
       button { font: inherit; }
+      button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
       a { color: inherit; }
-      button, a { touch-action: manipulation; }
-      :focus-visible {
-        outline: 2px solid #fff;
-        outline-offset: 5px;
+      :focus-visible { outline: 2px solid #f7f5ef; outline-offset: 5px; }
+      .ambient-scene {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+        background: radial-gradient(ellipse at 44% 10%, #25282b 0%, #181b1e 34%, #0c1016 74%, #090c11 100%);
       }
-      main { width: min(100%, 30rem); text-align: center; }
+      .ambient-scene::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at 50% 38%, transparent 22%, rgba(0, 0, 0, 0.16) 60%, rgba(0, 0, 0, 0.55) 100%);
+      }
+      .orb {
+        position: absolute;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background:
+          radial-gradient(ellipse at 27% 19%, rgba(255, 255, 255, 0.22), transparent 46%),
+          radial-gradient(circle at 30% 25%, #8b8e93 0%, #5d6672 17%, #303c4d 40%, #172130 67%, #090e17 100%);
+        box-shadow: inset -22px -24px 36px rgba(0, 0, 0, 0.65), inset 1px 1px 2px rgba(255, 255, 255, 0.18), 0 32px 50px rgba(0, 0, 0, 0.4);
+      }
+      .orb::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: repeating-radial-gradient(ellipse at 32% 40%, transparent 0 1px, rgba(255, 255, 255, 0.055) 1.2px 1.6px, transparent 1.8px 3px);
+        opacity: 0.35;
+        mix-blend-mode: soft-light;
+      }
+      .orb-top { width: 10.5rem; left: calc(50% - 2.5rem); top: calc(50% - 24rem); filter: brightness(0.75); }
+      .orb-left { width: 18rem; left: calc(50% - 22rem); top: calc(50% + 5rem); transform: rotate(-22deg); }
+      .orb-right { width: 12.5rem; left: calc(50% + 11rem); top: calc(50% - 13rem); transform: rotate(28deg); filter: brightness(0.65); }
+      .portfolio-panel, dialog {
+        border: 1px solid rgba(230, 237, 248, 0.28);
+        border-radius: 1.35rem;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.005) 46%, rgba(0, 0, 0, 0.08)), rgba(9, 13, 19, 0.55);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 1px 0 0 rgba(255, 255, 255, 0.06), inset 0 -1px 0 rgba(255, 255, 255, 0.035), 0 24px 75px rgba(0, 0, 0, 0.45);
+        -webkit-backdrop-filter: blur(24px) saturate(80%);
+        backdrop-filter: blur(24px) saturate(80%);
+      }
+      .portfolio-panel {
+        position: relative;
+        z-index: 1;
+        width: min(100%, calc(30rem + 2px));
+        padding: 2.25rem 3rem 2rem;
+        text-align: center;
+        isolation: isolate;
+      }
+      .portfolio-panel::before {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        border: 1px solid rgba(255, 255, 255, 0.035);
+        border-radius: calc(1.35rem - 3px);
+        pointer-events: none;
+      }
+      .portfolio-panel::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+        opacity: 0.035;
+        pointer-events: none;
+      }
+      .portfolio-panel > * { position: relative; z-index: 1; }
       h1 {
-        margin: 0 0 2rem;
+        margin: 0 0 1.5rem;
         font-family: inherit;
-        font-size: clamp(0.875rem, 3.8vw, 1.5rem);
+        font-size: clamp(0.875rem, 3.8vw, 1.23rem);
         font-weight: 700;
         letter-spacing: -0.025em;
         line-height: 1.4;
         white-space: nowrap;
       }
-      nav, .contact-trigger { width: min(100%, 24rem); margin-inline: auto; }
-      ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+      nav, .contact-trigger { width: 100%; margin-inline: auto; }
+      ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.625rem; }
       .glass {
         position: relative;
         display: flex;
         align-items: center;
         justify-content: center;
         width: 100%;
-        min-height: 3.75rem;
-        padding: 1rem 1.25rem;
-        overflow: hidden;
-        isolation: isolate;
-        border: 1px solid #ffffff1c;
-        border-radius: 1rem;
-        background: linear-gradient(180deg, #ffffff0c, #ffffff03), #02132b9c;
-        box-shadow: none;
-        -webkit-backdrop-filter: blur(22px) saturate(135%);
-        backdrop-filter: blur(22px) saturate(135%);
+        min-height: 3.25rem;
+        padding: 0.75rem 1.125rem;
+        border: 1px solid rgba(235, 241, 250, 0.12);
+        border-radius: 0.75rem;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.008)), rgba(4, 9, 17, 0.2);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 3px 12px rgba(0, 0, 0, 0.06);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
         color: #f7f5ef;
         font-size: 1.0625rem;
         font-weight: 500;
         line-height: 1.5;
         text-decoration: none;
         cursor: pointer;
-        transition: background 350ms ease, color 350ms ease, border-color 350ms ease;
+        transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
       }
       .glass:hover {
-        border-color: #ffffff38;
-        background: linear-gradient(180deg, #ffffff14, #ffffff06), #02132bb8;
+        border-color: rgba(235, 241, 250, 0.3);
+        background-color: rgba(255, 255, 255, 0.065);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 18px rgba(0, 0, 0, 0.12);
       }
-      .glass:active { background-color: #02132bd9; }
-      .contact-divider {
-        width: min(100%, 24rem);
-        margin: 1rem auto;
-        border: 0;
-        border-top: 1px solid rgba(247, 245, 239, 0.28);
-      }
-      .contact-trigger {
-        width: min(100%, 24rem);
-        margin-top: 0;
-        min-height: 3.5rem;
-        border-color: #ffffff1c;
-      }
+      .glass:active { background-color: rgba(255, 255, 255, 0.1); }
+      .contact-divider { width: 100%; margin: 1rem auto; border: 0; border-top: 1px solid rgba(247, 245, 239, 0.28); }
+      .contact-trigger { min-height: 3rem; margin-top: 0; }
       dialog {
         width: min(26rem, calc(100% - 2.5rem));
         max-height: calc(100dvh - 2.5rem);
         margin: auto;
         padding: 1.5rem;
         overflow: auto;
-        border: 1px solid #ffffff1c;
-        border-radius: 1.5rem;
-        background: linear-gradient(180deg, #ffffff0c, #ffffff03), #02132b9c;
-        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
-        -webkit-backdrop-filter: blur(22px) saturate(135%);
-        backdrop-filter: blur(22px) saturate(135%);
-        color: #fff;
+        color: #f7f5ef;
+        background-color: rgba(9, 13, 19, 0.88);
       }
       dialog::backdrop {
-        background: #02132b66;
-        -webkit-backdrop-filter: blur(12px);
-        backdrop-filter: blur(12px);
+        background: rgba(4, 7, 12, 0.72);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
       }
       .dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
       h2 { margin: 0; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.03em; }
@@ -122,32 +170,44 @@
         border: 1px solid rgba(255, 255, 255, 0.18);
         border-radius: 0.625rem;
         background: rgba(255, 255, 255, 0.07);
-        color: #fff;
+        color: #f7f5ef;
         font-size: 0.875rem;
         cursor: pointer;
       }
       .close-button:hover { background: rgba(255, 255, 255, 0.15); }
       .contact-options { display: grid; gap: 0.75rem; }
       .contact-link { display: block; padding: 1rem; text-align: left; min-height: 0; }
-      .contact-label { display: block; margin-bottom: 0.375rem; color: #b9b9bf; font-size: 0.875rem; line-height: 1.4; }
+      .contact-label { display: block; margin-bottom: 0.375rem; color: #b8bdc5; font-size: 0.875rem; line-height: 1.4; }
       .contact-value { display: block; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
-      @media (min-width: 48rem) {
-        h1 { font-size: 1.23rem; }
-      }
-      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-        .glass, dialog { background: #02132bf2; }
+      @media (max-width: 560px) {
+        body { padding: 1.25rem 0.5rem; }
+        .portfolio-panel { padding: 1.75rem 1rem 1.5rem; }
+        h1 { margin-bottom: 1.25rem; }
+        ul { gap: 0.5rem; }
+        .glass { min-height: 3rem; }
+        .orb-top { width: 8rem; left: calc(50% - 2rem); top: calc(50% - 21rem); }
+        .orb-left { width: 14rem; left: calc(50% - 14rem); top: calc(50% + 7rem); }
+        .orb-right { width: 9rem; left: calc(50% + 5rem); top: calc(50% - 13rem); }
       }
       @media (max-width: 380px) {
+        .portfolio-panel { padding-inline: 0.8125rem; }
         dialog { padding: 1.25rem; }
         .contact-link { padding: 0.875rem; }
       }
-      @media (prefers-reduced-motion: reduce) {
-        .glass { transition: none; }
+      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .portfolio-panel, dialog { background: #111721; }
+        .glass { background: rgba(255, 255, 255, 0.04); }
       }
+      @media (prefers-reduced-motion: reduce) { .glass { transition: none; } }
     </style>
   </head>
   <body>
-    <main>
+    <div class="ambient-scene" aria-hidden="true">
+      <span class="orb orb-top"></span>
+      <span class="orb orb-left"></span>
+      <span class="orb orb-right"></span>
+    </div>
+    <main class="portfolio-panel">
       <h1>Independent Concept by Filip Nedelkoski</h1>
       <nav aria-label="Portfolio websites">
         <ul>
