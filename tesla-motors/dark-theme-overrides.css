@@ -109,7 +109,7 @@ footer,
   background:
     linear-gradient(90deg, rgba(5, 8, 12, .92), rgba(5, 8, 12, .66) 48%, rgba(5, 8, 12, .22)),
     linear-gradient(0deg, rgba(5, 8, 12, .68), transparent 55%),
-    url("/tesla-motors/images/model-3-performance-journey.jpg") 55% center / cover no-repeat !important;
+    image-set(url("/tesla-motors/images/bg-journey-1920.webp") 1x, url("/tesla-motors/images/bg-journey-2880.webp") 2x) 55% center / cover no-repeat !important;
 }
 
 .button-outline {
@@ -128,7 +128,7 @@ footer {
   .night-overlay {
     background:
       linear-gradient(0deg, rgba(5, 8, 12, .94), rgba(5, 8, 12, .56) 48%, rgba(5, 8, 12, .2)),
-      url("/tesla-motors/images/model-3-performance-journey.jpg") 62% center / cover no-repeat !important;
+      image-set(url("/tesla-motors/images/bg-journey-1920.webp") 1x, url("/tesla-motors/images/bg-journey-2880.webp") 2x) 62% center / cover no-repeat !important;
   }
 }
 
@@ -286,15 +286,15 @@ footer {
 
 /* Night photography backgrounds for the three editorial sections. */
 .case-study {
-  background: linear-gradient(90deg, rgba(5, 8, 12, .68), rgba(5, 8, 12, .52)), url("/tesla-motors/independent-cybertruck-star-cabin.jpg") center 52% / cover no-repeat !important;
+  background: linear-gradient(90deg, rgba(5, 8, 12, .68), rgba(5, 8, 12, .52)), image-set(url("/tesla-motors/images/bg-star-cabin-1920.webp") 1x, url("/tesla-motors/images/bg-star-cabin-2880.webp") 2x) center 52% / cover no-repeat !important;
 }
 
 .feature-section {
-  background: linear-gradient(90deg, rgba(5, 8, 12, .70), rgba(5, 8, 12, .56)), url("/tesla-motors/images/cybercab-city-night.jpg") center 56% / cover no-repeat !important;
+  background: linear-gradient(90deg, rgba(5, 8, 12, .70), rgba(5, 8, 12, .56)), image-set(url("/tesla-motors/images/bg-city-night-1920.webp") 1x, url("/tesla-motors/images/bg-city-night-2880.webp") 2x) center 56% / cover no-repeat !important;
 }
 
 .principles {
-  background: linear-gradient(90deg, rgba(5, 8, 12, .62), rgba(5, 8, 12, .48)), url("/tesla-motors/images/cybertruck-night-interior.jpg") center 54% / cover no-repeat !important;
+  background: linear-gradient(90deg, rgba(5, 8, 12, .62), rgba(5, 8, 12, .48)), image-set(url("/tesla-motors/images/bg-interior-1920.webp") 1x, url("/tesla-motors/images/bg-interior-2880.webp") 2x) center 54% / cover no-repeat !important;
 }
 
 @media (max-width: 760px) {
@@ -558,14 +558,14 @@ body.model-viewer-open .model-viewer.is-open .model-viewer__details .viewer-clos
 .discover {
   background:
     linear-gradient(90deg, rgba(5, 8, 12, .82), rgba(5, 8, 12, .58) 56%, rgba(5, 8, 12, .38)),
-    url("/tesla-motors/images/ModelY_80.jpg") 56% center / cover no-repeat !important;
+    image-set(url("/tesla-motors/images/bg-modely-1920.webp") 1x, url("/tesla-motors/images/bg-modely-2880.webp") 2x) 56% center / cover no-repeat !important;
 }
 
 @media (max-width: 760px) {
   .discover {
     background:
       linear-gradient(0deg, rgba(5, 8, 12, .88), rgba(5, 8, 12, .58) 62%, rgba(5, 8, 12, .32)),
-      url("/tesla-motors/images/ModelY_80.jpg") 54% center / cover no-repeat !important;
+      image-set(url("/tesla-motors/images/bg-modely-1920.webp") 1x, url("/tesla-motors/images/bg-modely-2880.webp") 2x) 54% center / cover no-repeat !important;
   }
 }
 
