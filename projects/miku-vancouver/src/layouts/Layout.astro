@@ -8,6 +8,8 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import HeroStartup from '../components/HeroStartup.astro';
+import googleScrollStyles from '../styles/google-scroll-surface.css?raw';
+import installGoogleScrollSurface from '../scripts/google-scroll-surface.js?raw';
 import { image, path } from '../data/site';
 interface Props { title?: string; description?: string; hero?: boolean; }
 const socialImage = new URL(path('social/hero-preview-20261122-supplied-v15.jpg'), Astro.site);
@@ -65,6 +67,7 @@ const { title = 'Miku Vancouver — The Art of Aburi', description = 'An indepen
 })();
 </script>
 <!-- stable-google-viewport:end -->
+    <style is:inline set:html={googleScrollStyles}></style>
     <meta name="theme-color" content="#111111" /><meta name="description" content={description} />
     {hero && <><link rel="preload" as="image" href={image('hero-salmon-wide-20261021')} media="(min-width: 701px)" fetchpriority="high" /><link rel="preload" as="image" href={image('hero-salmon-20261021', true)} media="(max-width: 700px)" fetchpriority="high" /></>}
     {hero && <HeroStartup />}
@@ -94,6 +97,7 @@ const { title = 'Miku Vancouver — The Art of Aburi', description = 'An indepen
     <meta name="twitter:image:alt" content="The Art of Aburi — independent Miku Vancouver portfolio concept" />
   </head>
   <body id="top"><a class="skip-link" href="#main">Skip to content</a><Nav /><main id="main"><slot /></main><Footer />
-    <script>import { initMotion } from '../scripts/motion'; initMotion();</script>
+    <script>import { initMotion } from '../scripts/motion'; import { initializeGoogleSurfaceNavigation } from '../scripts/scrollSurface'; initMotion(); initializeGoogleSurfaceNavigation();</script>
+    <script is:inline set:html={installGoogleScrollSurface}></script>
   </body>
 </html>

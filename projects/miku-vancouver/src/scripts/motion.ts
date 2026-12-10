@@ -1,9 +1,12 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { googleScrollSurface } from './scrollSurface';
 gsap.registerPlugin(ScrollTrigger);
 
 export function initMotion() {
   const stableGoogle = document.documentElement.classList.contains('stable-google-viewport');
+  const scrollSurface = googleScrollSurface();
+  if (scrollSurface) ScrollTrigger.defaults({ scroller: scrollSurface });
   ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true,
     ...(stableGoogle ? { autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load' } : {}),
   });
@@ -64,6 +67,11 @@ export function initMotion() {
     if (hero && heroImage) {
       // The initial Hero is already complete in HTML/CSS. Only scrolling moves it.
       const pin = document.querySelector<HTMLElement>('.opening-pin')!;
+      // Keep touch/wheel input inside the native Google scrollport. Its sticky
+      // child reserves the same total scene height as the original pin spacer.
+      if (scrollSurface) gsap.set('.opening-scene', {
+        height: pin.offsetHeight + viewportHeight() * (wide ? 1.7 : 1.25),
+      });
       let openingTrigger: ScrollTrigger | undefined;
       let finalTopInset = wide ? 14 : 53;
       let solidHeaderHeight = headerHeight('solid');
@@ -79,7 +87,7 @@ export function initMotion() {
         setHeaderProgress((bounds.top + clippedTop) / Math.max(1, clearDistance));
       };
       const timeline = gsap.timeline({ onUpdate: updateRenderedHeader, scrollTrigger: {
-        trigger: '.opening-scene', start: 'top top', end: () => `+=${viewportHeight() * (wide ? 1.7 : 1.25)}`, pin,
+        trigger: '.opening-scene', start: 'top top', end: () => `+=${viewportHeight() * (wide ? 1.7 : 1.25)}`, pin: scrollSurface ? false : pin,
         scrub: .65, anticipatePin: 1, invalidateOnRefresh: true,
         onRefresh: () => { solidHeaderHeight = headerHeight('solid'); updateRenderedHeader(); },
         onUpdate: self => {

@@ -22,7 +22,7 @@
       });
       observer.unobserve(entry.target);
     });
-  }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+  }, { root: document.getElementById('google-scroll-surface'), threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
 
   groups.forEach((group) => observer.observe(group));
 })();

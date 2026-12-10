@@ -1,9 +1,13 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { googleScrollSurface } from './scrollSurface';
 
 export function initializeMotion() {
   gsap.registerPlugin(ScrollTrigger);
   const stableGoogle = document.documentElement.classList.contains('stable-google-viewport');
+  const scrollSurface = googleScrollSurface();
+  if (scrollSurface) ScrollTrigger.defaults({ scroller: scrollSurface, pinType: 'fixed' });
+  const scrollY = () => scrollSurface ? scrollSurface.scrollTop : window.scrollY;
   ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true,
     ...(stableGoogle ? { autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load' } : {}),
   });
@@ -75,13 +79,13 @@ export function initializeMotion() {
       // During this scene the hero is sticky at zero. Cache document/viewport
       // geometry at refresh, rather than reading two layout boxes on every
       // rendered scrub frame.
-      const curtainTop = curtain.getBoundingClientRect().top + window.scrollY;
+      const curtainTop = curtain.getBoundingClientRect().top - (scrollSurface?.getBoundingClientRect().top ?? 0) + scrollY();
       const downloadArea = download.closest<HTMLElement>('.hero-acquisition') ?? download;
       const downloadBottom = downloadArea.getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
       coverAt = curtainTop - downloadBottom - 8;
     };
     const syncCover = () => {
-      const covered = window.scrollY >= coverAt;
+      const covered = scrollY() >= coverAt;
       if (covered === wasCovered) return;
       wasCovered = covered;
       if (covered && hero.contains(document.activeElement)) {

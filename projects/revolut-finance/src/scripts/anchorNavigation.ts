@@ -1,9 +1,14 @@
 import gsap from 'gsap';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
+import { googleScrollSurface } from './scrollSurface';
 
 /** Deliberate section navigation; ordinary scrolling and history stay native. */
 export function initializeAnchorNavigation() {
   gsap.registerPlugin(ScrollToPlugin);
+  const scrollSurface = googleScrollSurface();
+  const scrollTarget = scrollSurface ?? window;
+  const scrollY = () => scrollSurface ? scrollSurface.scrollTop : window.scrollY;
+  const viewportHeight = () => scrollSurface ? scrollSurface.clientHeight : window.innerHeight;
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   let tween: gsap.core.Tween | null = null;
   let frame = 0;
@@ -23,7 +28,7 @@ export function initializeAnchorNavigation() {
   };
 
   const useInstantScrollBehavior = () => {
-    const roots = [document.documentElement, document.body];
+    const roots = [document.documentElement, document.body, ...(scrollSurface ? [scrollSurface] : [])];
     const previous = roots.map(root => ({
       root,
       value: root.style.getPropertyValue('scroll-behavior'),
@@ -59,21 +64,21 @@ export function initializeAnchorNavigation() {
 
   const cssPixels = (value: string) => {
     const number = parseFloat(value) || 0;
-    return value.endsWith('%') ? number * window.innerHeight / 100 : number;
+    return value.endsWith('%') ? number * viewportHeight() / 100 : number;
   };
   const destinationY = (target: HTMLElement, top: boolean) => {
     if (top) return 0;
     const navHeight = document.querySelector<HTMLElement>('.nav')?.offsetHeight ?? 0;
-    const padding = cssPixels(getComputedStyle(document.documentElement).scrollPaddingTop);
+    const padding = cssPixels(getComputedStyle(scrollSurface ?? document.documentElement).scrollPaddingTop);
     const margin = cssPixels(getComputedStyle(target).scrollMarginTop);
-    const position = target.getBoundingClientRect().top + window.scrollY - Math.max(navHeight, padding) - margin;
-    return Math.max(0, Math.min(ScrollToPlugin.max(window), position));
+    const position = target.getBoundingClientRect().top - (scrollSurface?.getBoundingClientRect().top ?? 0) + scrollY() - Math.max(navHeight, padding) - margin;
+    return Math.max(0, Math.min(ScrollToPlugin.max(scrollTarget), position));
   };
 
   const navigate = (target: HTMLElement, url: URL, top: boolean, immediate: boolean) => {
     if (!target.isConnected) return;
     const y = destinationY(target, top);
-    const distance = Math.abs(y - window.scrollY);
+    const distance = Math.abs(y - scrollY());
     // pushState changes the address without a native hash jump. Popstate and
     // hashchange are only cancellation signals; native restoration is retained.
     if (window.location.href !== url.href) {
@@ -82,14 +87,15 @@ export function initializeAnchorNavigation() {
     const release = useInstantScrollBehavior();
     restoreBehavior = release;
     if (immediate || preference.matches || distance < 2) {
-      window.scrollTo(window.scrollX, y);
+      if (scrollSurface) scrollSurface.scrollTo(scrollSurface.scrollLeft, y);
+      else window.scrollTo(window.scrollX, y);
       release();
       restoreBehavior = undefined;
       focusTarget(target);
       return;
     }
-    const duration = .9 + Math.min(.6, Math.sqrt(distance / Math.max(1, window.innerHeight)) * .18);
-    tween = gsap.to(window, {
+    const duration = .9 + Math.min(.6, Math.sqrt(distance / Math.max(1, viewportHeight())) * .18);
+    tween = gsap.to(scrollTarget, {
       duration,
       ease: 'power2.inOut',
       scrollTo: { y, autoKill: true, onAutoKill: stop },
@@ -131,7 +137,7 @@ export function initializeAnchorNavigation() {
       frame = 0;
       if (request !== generation) return;
       attempts++;
-      const locked = document.body.style.overflow === 'hidden'
+      const locked = (scrollSurface ?? document.body).style.overflow === 'hidden'
         || document.querySelector('.nav[data-menu-open="true"], [role="dialog"][aria-modal="true"]');
       // React close handlers still run after capture. Wait for their commit and
       // scroll-lock cleanup before measuring section geometry or moving focus.

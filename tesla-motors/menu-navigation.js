@@ -1,6 +1,9 @@
 (() => {
   const header = document.querySelector('.site-header');
   if (!header) return;
+  const scrollSurface = document.getElementById('google-scroll-surface');
+  const scrollPosition = () => scrollSurface ? scrollSurface.scrollTop : window.scrollY;
+  const scrollToPosition = (top) => scrollSurface ? scrollSurface.scrollTo({ top, behavior: 'instant' }) : window.scrollTo(0, top);
 
   const links = [...document.querySelectorAll(
     '.site-header a[href^="#"], .hero-actions a[href^="#"]'
@@ -63,9 +66,9 @@
       activeLink = link;
       link.classList.add('is-navigating');
 
-      const startY = window.scrollY;
+      const startY = scrollPosition();
       const scrollMargin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-      const targetY = Math.max(0, window.scrollY + target.getBoundingClientRect().top - scrollMargin);
+      const targetY = Math.max(0, scrollPosition() + target.getBoundingClientRect().top - (scrollSurface?.getBoundingClientRect().top || 0) - scrollMargin);
       const distance = targetY - startY;
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const duration = reducedMotion ? 0 : Math.min(2200, Math.max(1100, Math.abs(distance) * 0.58));
@@ -76,7 +79,7 @@
       window.addEventListener('keydown', cancelOnInput, { once: true });
 
       const finish = () => {
-        window.scrollTo(0, targetY);
+        scrollToPosition(targetY);
         history.replaceState(null, '', `${location.pathname}${location.search}#${id}`);
         activeLink?.classList.remove('is-navigating');
         activeLink = null;
@@ -99,7 +102,7 @@
         const eased = progress < .5
           ? 16 * Math.pow(progress, 5)
           : 1 - Math.pow(-2 * progress + 2, 5) / 2;
-        window.scrollTo(0, startY + distance * eased);
+        scrollToPosition(startY + distance * eased);
         if (progress < 1) frame = requestAnimationFrame(animate);
         else finish();
       };

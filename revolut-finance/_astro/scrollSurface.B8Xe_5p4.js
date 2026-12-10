@@ -1,0 +1,1 @@
+const e=()=>document.documentElement.classList.contains("stable-google-viewport")&&document.documentElement.classList.contains("google-contained-scroll")?document.getElementById("google-scroll-surface"):null;export{e as g};

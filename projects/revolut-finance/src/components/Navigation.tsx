@@ -1,6 +1,7 @@
 import { useState, useId, useEffect, useRef } from "react";
 import { Menu, X } from "lucide-react";
 import { usePageScrollLock } from "./DemoDialog";
+import { googleScrollSurface } from "../scripts/scrollSurface";
 
 const assetBase = import.meta.env.BASE_URL.replace(/\/$/, "");
 function BrandLogo({
@@ -50,7 +51,16 @@ export function Navigation() {
       navHeight = header.current?.offsetHeight ?? 80;
       schedule();
     };
-    window.addEventListener("scroll", schedule, { passive: true });
+    let scrollTarget: HTMLElement | Window = window;
+    const bindScrollSurface = () => {
+      scrollTarget.removeEventListener("scroll", schedule);
+      scrollTarget = googleScrollSurface() ?? window;
+      scrollTarget.addEventListener("scroll", schedule, { passive: true });
+      schedule();
+    };
+    bindScrollSurface();
+    // An Astro island can hydrate while the parser is approaching the installer.
+    document.addEventListener("DOMContentLoaded", bindScrollSurface, { once: true });
     window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener("pageshow", schedule);
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -58,7 +68,8 @@ export function Navigation() {
     schedule();
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
+      scrollTarget.removeEventListener("scroll", schedule);
+      document.removeEventListener("DOMContentLoaded", bindScrollSurface);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("pageshow", schedule);
       motionPreference.removeEventListener("change", schedule);

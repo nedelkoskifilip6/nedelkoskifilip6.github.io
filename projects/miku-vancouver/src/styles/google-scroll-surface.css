@@ -1,0 +1,31 @@
+/* Lock the root only after the Google / Chrome iOS scrollport is installed. */
+html.stable-google-viewport.google-contained-scroll,
+html.stable-google-viewport.google-contained-scroll body {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Carry each site's existing anchor offsets and motion preference to the scrollport. */
+html.stable-google-viewport.google-contained-scroll body,
+html.stable-google-viewport.google-contained-scroll #google-scroll-surface {
+  scroll-behavior: inherit;
+  scroll-padding-top: inherit;
+}
+
+html.stable-google-viewport.google-contained-scroll #google-scroll-surface {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--stable-viewport-height, 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Native dialogs remain direct body children; preserve the scroll position. */
+html.stable-google-viewport.google-contained-scroll body:has(dialog[open]) > #google-scroll-surface,
+html.stable-google-viewport.google-contained-scroll body.dialog-open > #google-scroll-surface {
+  overflow-y: hidden;
+}

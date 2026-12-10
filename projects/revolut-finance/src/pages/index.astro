@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import '../styles/editorial.css';
 import '../styles/cinematic.css';
+import googleScrollStyles from '../styles/google-scroll-surface.css?raw';
+import installGoogleScrollSurface from '../scripts/google-scroll-surface.js?raw';
 import heroPreviewDesktop from '../assets/hero-preview-desktop.webp?url&inline';
 import heroPreviewMobile from '../assets/hero-preview-mobile.webp?url&inline';
 import {Navigation} from '../components/Navigation';
@@ -65,6 +67,7 @@ const socialImageAlt = 'Supplied hero screenshot of an independent Revolut-inspi
 })();
 </script>
 <!-- stable-google-viewport:end -->
+<style is:inline set:html={googleScrollStyles}></style>
 <link rel="preload" as="image" href={photo('surf-mobile',640)} imagesrcset={`${photo('surf-mobile',640)} 640w, ${photo('surf-mobile',960)} 960w`} imagesizes="100vw" media="(max-width: 600px)" fetchpriority="high"/>
 <link rel="preload" as="image" href={photo('surf',1600)} imagesrcset={`${photo('surf',960)} 960w, ${photo('surf',1600)} 1600w, ${photo('surf',3200)} 3200w`} imagesizes="100vw" media="(min-width: 601px)" fetchpriority="high"/>
 <meta name="theme-color" content="#111114"/>
@@ -241,5 +244,6 @@ initializeAnchorNavigation();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector<HTMLButtonElement>('.close-modal')?.click();}});
 document.addEventListener('keydown',e=>{const dialog=document.querySelector<HTMLElement>('[role="dialog"]');if(!dialog||e.key!=='Tab')return;const nodes=Array.from(dialog.querySelectorAll<HTMLElement>('button,a[href],input,select'));const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}});
 </script>
+<script is:inline set:html={installGoogleScrollSurface}></script>
 </body>
 </html>

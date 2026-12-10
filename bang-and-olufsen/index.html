@@ -49,6 +49,39 @@
   window.addEventListener('pageshow', resize, { passive: true });
 })();
   </script>
+<style id="google-scroll-critical">
+/* Lock the root only after the Google / Chrome iOS scrollport is installed. */
+html.stable-google-viewport.google-contained-scroll,
+html.stable-google-viewport.google-contained-scroll body {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Carry each site's existing anchor offsets and motion preference to the scrollport. */
+html.stable-google-viewport.google-contained-scroll body,
+html.stable-google-viewport.google-contained-scroll #google-scroll-surface {
+  scroll-behavior: inherit;
+  scroll-padding-top: inherit;
+}
+
+html.stable-google-viewport.google-contained-scroll #google-scroll-surface {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--stable-viewport-height, 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Native dialogs remain direct body children; preserve the scroll position. */
+html.stable-google-viewport.google-contained-scroll body:has(dialog[open]) > #google-scroll-surface,
+html.stable-google-viewport.google-contained-scroll body.dialog-open > #google-scroll-surface {
+  overflow-y: hidden;
+}
+</style>
   <script>
     // Establish the existing intro's first frame before the document can paint.
     (() => {
@@ -91,7 +124,7 @@
   <link rel="preload" as="font" href="./assets/space-grotesk.ttf" type="font/ttf" crossorigin />
   <link rel="preload" as="image" href="./assets/beolab90-beauty-clean.webp" media="(min-width: 701px)" />
   <link rel="preload" as="image" href="./assets/beolab90-beauty-mobile-clean.webp" media="(max-width: 700px)" />
-  <script type="module" crossorigin src="./assets/index-DWWnmuEj.js"></script>
+  <script type="module" crossorigin src="./assets/index-UwWBbLan.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-CvXAA7uW.css">
 </head>
 <body>
@@ -164,5 +197,24 @@
   <footer class="footer"><a class="wordmark" href="#home" aria-label="Back to top"><img src="./assets/brand-white.svg" alt="Bang & Olufsen" width="178" height="27" /></a><p>SOUND BEYOND THE VISIBLE.</p><a href="#home" class="back-top">Back to top </a><div class="footer-bottom"><span class="footer-disclaimer">INDEPENDENT PORTFOLIO CONCEPT · NOT AFFILIATED WITH BANG & OLUFSEN</span><span class="site-credit">Designed and developed by Filip Nedelkoski</span><a class="official-site" href="https://www.bang-olufsen.com/" target="_blank" rel="noopener noreferrer">Official Bang & Olufsen website</a><button class="motion-toggle" aria-pressed="false">Reduce motion</button></div></footer>
   <dialog id="product-dialog" class="product-dialog" aria-labelledby="detail-name"><button class="details-close round" aria-label="Close product details">×</button><div class="detail-image-wrap"><img id="detail-image" src="./assets/a5-front-clean.webp" alt="Beosound A5" width="1200" height="1200" /></div><div class="detail-content"><span class="eyebrow" id="detail-category">THE PORTABLE DESIGN SPEAKER</span><h2 id="detail-name">Beosound A5</h2><p id="detail-description"></p><dl id="detail-specs"></dl><p class="detail-note">Explore current finishes, availability and full specifications on the official Bang & Olufsen website.</p><a class="pill dark" id="detail-link" href="https://www.bang-olufsen.com/en/int/speakers/beosound-a5" target="_blank" rel="noopener noreferrer">Discover at Bang & Olufsen </a></div></dialog>
   <div class="page-progress" aria-hidden="true"><span></span></div>
+  <script data-google-scroll-installer>
+(() => {
+  const root = document.documentElement;
+  const body = document.body;
+  const surfaceId = 'google-scroll-surface';
+  if (!root.classList.contains('stable-google-viewport') || !body || document.getElementById(surfaceId)) return;
+
+  // Keep global navigation, dialogs and scripts outside the native scrollport.
+  const content = Array.from(body.children).filter(element => element.tagName === 'MAIN' || element.tagName === 'FOOTER');
+  if (!content.length) return;
+
+  const surface = document.createElement('div');
+  surface.id = surfaceId;
+  surface.tabIndex = -1;
+  body.insertBefore(surface, content[0]);
+  content.forEach(element => surface.appendChild(element));
+  root.classList.add('google-contained-scroll');
+})();
+</script>
 </body>
 </html>

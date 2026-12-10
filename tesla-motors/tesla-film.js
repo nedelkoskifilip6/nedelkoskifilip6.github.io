@@ -58,7 +58,7 @@
         video.pause();
       }
     }
-  }, { threshold: 0, rootMargin: '900px 0px' });
+  }, { root: document.getElementById('google-scroll-surface'), threshold: 0, rootMargin: '900px 0px' });
   videos.forEach((video) => playbackObserver.observe(video));
 
   // Buffer clips well ahead; playback starts inside the separate 900px lead-in.
@@ -66,12 +66,12 @@
     for (const entry of entries) {
       if (entry.isIntersecting) prepareVideo(entry.target);
     }
-  }, { threshold: 0, rootMargin: '120px 0px' });
+  }, { root: document.getElementById('google-scroll-surface'), threshold: 0, rootMargin: '120px 0px' });
   const preloadCybertruck = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (entry.isIntersecting) prepareVideo(entry.target);
     }
-  }, { threshold: 0, rootMargin: '1800px 0px' });
+  }, { root: document.getElementById('google-scroll-surface'), threshold: 0, rootMargin: '1800px 0px' });
   videos.forEach((video) => {
     if (video.closest('.tesla-film')?.getAttribute('aria-label') === 'Cybertruck video') preloadCybertruck.observe(video);
     else preloadNearby.observe(video);

@@ -1,26 +1,32 @@
 import { useState, useEffect, useRef } from "react";
 import { X } from "lucide-react";
+import { googleScrollSurface } from "../scripts/scrollSurface";
 
 // Shared by navigation and dialogs so overlapping overlays cannot unlock the page.
 let scrollLocks = 0;
 let originalOverflow = "";
 let originalPadding = "";
+let lockedSurface: HTMLElement | null = null;
 export function usePageScrollLock(locked: boolean) {
   useEffect(() => {
     if (!locked) return;
     if (scrollLocks++ === 0) {
-      originalOverflow = document.body.style.overflow;
-      originalPadding = document.body.style.paddingRight;
-      const gutter = window.innerWidth - document.documentElement.clientWidth;
+      lockedSurface = googleScrollSurface() ?? document.body;
+      originalOverflow = lockedSurface.style.overflow;
+      originalPadding = lockedSurface.style.paddingRight;
+      const gutter = lockedSurface === document.body
+        ? window.innerWidth - document.documentElement.clientWidth
+        : lockedSurface.offsetWidth - lockedSurface.clientWidth;
       if (gutter > 0) {
-        document.body.style.paddingRight = `${parseFloat(getComputedStyle(document.body).paddingRight) + gutter}px`;
+        lockedSurface.style.paddingRight = `${parseFloat(getComputedStyle(lockedSurface).paddingRight) + gutter}px`;
       }
-      document.body.style.overflow = "hidden";
+      lockedSurface.style.overflow = "hidden";
     }
     return () => {
-      if (--scrollLocks === 0) {
-        document.body.style.overflow = originalOverflow;
-        document.body.style.paddingRight = originalPadding;
+      if (--scrollLocks === 0 && lockedSurface) {
+        lockedSurface.style.overflow = originalOverflow;
+        lockedSurface.style.paddingRight = originalPadding;
+        lockedSurface = null;
       }
     };
   }, [locked]);
