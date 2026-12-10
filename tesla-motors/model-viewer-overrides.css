@@ -1,3 +1,6 @@
+/* Keep the page width unchanged while the full-screen viewer locks scrolling. */
+html { scrollbar-gutter: stable; }
+
 /* Global styles for the model viewer, whose content is updated by JavaScript. */
 /* Keep the transparent details treatment during the closing transition too. */
 body.model-viewer-open .model-viewer__details {

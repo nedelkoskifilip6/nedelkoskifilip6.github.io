@@ -95,7 +95,7 @@ function closeModel() {
     document.body.classList.remove('model-viewer-open');
     if (opener) {
       opener.classList.add('is-returned-from-viewer');
-      opener.focus();
+      opener.focus({ preventScroll: true });
     }
   }, 900);
 }

@@ -3,6 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // Establish the existing intro's first frame before the document can paint.
+    (() => {
+      const root = document.documentElement;
+      root.classList.add('bo-opening-pending');
+      try {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || localStorage.getItem('bo-reduced-motion') === 'true') root.classList.add('bo-opening-static');
+      } catch {}
+      setTimeout(() => root.classList.remove('bo-opening-pending', 'bo-opening-static'), 6000);
+    })();
+  </script>
+  <style>
+    html.bo-opening-pending { background: #030303; }
+    .bo-opening-pending .header, .bo-opening-pending .hero-content, .bo-opening-pending .hero-bottom { visibility: hidden; }
+    .bo-opening-pending:not(.bo-opening-static) .hero-light { opacity: 1; }
+  </style>
   <meta name="theme-color" content="#111211" />
   <meta name="description" content="Sound beyond the visible. An independent Bang & Olufsen portfolio experience exploring acoustic engineering, sculptural design and the art of listening." />
   <meta property="og:title" content="Bang & Olufsen — Sound, reimagined" />
@@ -25,10 +41,11 @@
   <title>Bang & Olufsen — Sound, reimagined</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preload" as="font" href="./assets/manrope.ttf" type="font/ttf" crossorigin />
+  <link rel="preload" as="font" href="./assets/manrope-bold.ttf" type="font/ttf" crossorigin />
   <link rel="preload" as="font" href="./assets/space-grotesk.ttf" type="font/ttf" crossorigin />
   <link rel="preload" as="image" href="./assets/beolab90-beauty-clean.webp" media="(min-width: 701px)" />
   <link rel="preload" as="image" href="./assets/beolab90-beauty-mobile-clean.webp" media="(max-width: 700px)" />
-  <script type="module" crossorigin src="./assets/index-BOJ3Q76Z.js"></script>
+  <script type="module" crossorigin src="./assets/index-BxTCCz8D.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-XKvZZm6h.css">
 </head>
 <body>
