@@ -3,7 +3,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export function initializeMotion() {
   gsap.registerPlugin(ScrollTrigger);
-  ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true });
+  const stableGoogle = document.documentElement.classList.contains('stable-google-viewport');
+  ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true,
+    ...(stableGoogle ? { autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load' } : {}),
+  });
   const journey = document.querySelector<HTMLElement>('.cinematic-journey');
   const hero = document.querySelector<HTMLElement>('.hero');
   const nextChapter = document.querySelector<HTMLElement>('#savings');
@@ -15,17 +18,21 @@ export function initializeMotion() {
   if (!journey || !hero || !nextChapter || !nav || !description || !download || !curtain) return;
   const chapterStory = nextChapter.querySelector<HTMLElement>('.savings-story');
 
-  const media = gsap.matchMedia();
+  let media = gsap.matchMedia();
   let disposed = false;
+  const configureScene = () => {
+  media.revert();
+  media = gsap.matchMedia();
   media.add({
     desktop: '(min-width: 801px)',
     tablet: '(min-width: 601px) and (max-width: 800px)',
     mobile: '(max-width: 600px)',
     finePointer: '(hover: hover) and (pointer: fine)',
     reduce: '(prefers-reduced-motion: reduce)',
-    short: '(max-height: 650px)',
+    short: stableGoogle ? 'all' : '(max-height: 650px)',
   }, context => {
-    if (context.conditions?.reduce || context.conditions?.short) return;
+    const short = stableGoogle ? document.documentElement.classList.contains('stable-google-short') : context.conditions?.short;
+    if (context.conditions?.reduce || short) return;
     const mobile = !!context.conditions?.mobile;
     let contextActive = true;
     const removeHydrationListeners: Array<() => void> = [];
@@ -208,10 +215,14 @@ export function initializeMotion() {
       else nextChapter.setAttribute('tabindex', previousTabIndex);
     };
   });
+  };
+  configureScene();
 
   // Dimensions are reserved in HTML, but decoded hero imagery and restored
   // browser history can still arrive after the first ScrollTrigger calculation.
   const refresh = () => { if (!disposed) ScrollTrigger.refresh(); };
+  const refreshStableViewport = () => { if (!disposed) { configureScene(); refresh(); } };
+  if (stableGoogle) window.addEventListener('stableviewportchange', refreshStableViewport);
   document.fonts.ready.then(refresh);
   window.addEventListener('pageshow', refresh);
   const photograph = document.querySelector<HTMLImageElement>('.hero-photo');
@@ -220,6 +231,7 @@ export function initializeMotion() {
     disposed = true;
     media.revert();
     window.removeEventListener('pageshow', refresh);
+    window.removeEventListener('stableviewportchange', refreshStableViewport);
     photograph?.removeEventListener('load', refresh);
   };
 }

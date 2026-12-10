@@ -1,7 +1,7 @@
 .tesla-film {
   position: relative;
   width: 100%;
-  height: min(56.25vw, 90svh);
+  height: min(56.25vw, calc(var(--stable-svh, 1svh) * 90));
   min-height: 220px;
   overflow: hidden;
   background: #050607;

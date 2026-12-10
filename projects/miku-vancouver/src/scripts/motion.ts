@@ -3,7 +3,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 export function initMotion() {
-  ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true });
+  const stableGoogle = document.documentElement.classList.contains('stable-google-viewport');
+  ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true,
+    ...(stableGoogle ? { autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load' } : {}),
+  });
+  const viewportHeight = () => stableGoogle
+    ? parseFloat(document.documentElement.style.getPropertyValue('--stable-viewport-height')) || window.innerHeight
+    : window.innerHeight;
   const header = document.querySelector<HTMLElement>('.site-header:not(.header-solid)');
   // This variable is owned by the rendered Hero scene, never by a fixed scroll offset.
   const setHeaderProgress = (progress: number) => {
@@ -28,9 +34,16 @@ export function initMotion() {
   };
   const headerHeight = (state: 'open' | 'solid') => header
     ? parseFloat(getComputedStyle(header).getPropertyValue(`--header-${state}-height`)) : 0;
-  const media = gsap.matchMedia();
-  media.add({ desktop: '(min-width: 901px)', landscape: '(min-width: 601px) and (min-aspect-ratio: 23/20)', mobile: '(max-width: 900px)', short: '(max-height: 479px)', reduce: '(prefers-reduced-motion: reduce)' }, context => {
-    const { desktop, landscape, short, reduce } = context.conditions!;
+  let media = gsap.matchMedia();
+  const configureScene = () => {
+  media.revert();
+  media = gsap.matchMedia();
+  media.add({ desktop: '(min-width: 901px)', landscape: stableGoogle ? '(min-width: 601px)' : '(min-width: 601px) and (min-aspect-ratio: 23/20)', mobile: '(max-width: 900px)', short: stableGoogle ? 'all' : '(max-height: 479px)', reduce: '(prefers-reduced-motion: reduce)' }, context => {
+    const { desktop, reduce } = context.conditions!;
+    const landscape = context.conditions!.landscape && (!stableGoogle || window.innerWidth / viewportHeight() >= 23 / 20);
+    const short = stableGoogle
+      ? parseFloat(document.documentElement.style.getPropertyValue('--stable-svh')) * 100 <= 479
+      : context.conditions!.short;
     const wide = desktop || landscape;
     const lowPower = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
     const lite = reduce || lowPower < 4 || short;
@@ -66,7 +79,7 @@ export function initMotion() {
         setHeaderProgress((bounds.top + clippedTop) / Math.max(1, clearDistance));
       };
       const timeline = gsap.timeline({ onUpdate: updateRenderedHeader, scrollTrigger: {
-        trigger: '.opening-scene', start: 'top top', end: () => `+=${window.innerHeight * (wide ? 1.7 : 1.25)}`, pin,
+        trigger: '.opening-scene', start: 'top top', end: () => `+=${viewportHeight() * (wide ? 1.7 : 1.25)}`, pin,
         scrub: .65, anticipatePin: 1, invalidateOnRefresh: true,
         onRefresh: () => { solidHeaderHeight = headerHeight('solid'); updateRenderedHeader(); },
         onUpdate: self => {
@@ -106,6 +119,8 @@ export function initMotion() {
     if (document.querySelector('.dessert-editorial-copy')) gsap.from('.dessert-editorial-copy', { y: 60, opacity: 0, duration: 1, ease: 'power2.out', scrollTrigger: { trigger: '.dessert-editorial', start: 'top 75%', toggleActions: 'play none none reverse' } });
     return () => { if (hero) hero.inert = false; document.querySelector<HTMLElement>('.hero-bottom')?.removeAttribute('inert'); resetHeader(); };
   });
+  };
+  configureScene();
 
   // Actual flowing chapters remain usable with keyboard, reverse scroll, and reduced motion.
   const chapters = [...document.querySelectorAll<HTMLElement>('[data-course]')];
@@ -127,8 +142,10 @@ export function initMotion() {
     event.preventDefault();
     gsap.to('main', { opacity: 0, duration: .18, ease: 'power1.in', onComplete: () => { location.href = destination.href; } });
   });
+  const refreshStableViewport = () => { configureScene(); refresh(); };
+  if (stableGoogle) window.addEventListener('stableviewportchange', refreshStableViewport);
   document.fonts.ready.then(refresh);
   document.querySelector<HTMLImageElement>('.hero-image img')?.addEventListener('load', refresh, { once: true });
   window.addEventListener('pageshow', refresh);
-  window.addEventListener('pagehide', event => { if (event.persisted) return; media.revert(); courseTriggers.forEach(t => t.kill()); window.removeEventListener('pageshow', refresh); });
+  window.addEventListener('pagehide', event => { if (event.persisted) return; media.revert(); courseTriggers.forEach(t => t.kill()); window.removeEventListener('pageshow', refresh); window.removeEventListener('stableviewportchange', refreshStableViewport); });
 }

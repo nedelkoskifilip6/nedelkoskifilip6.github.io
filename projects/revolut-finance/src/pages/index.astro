@@ -17,6 +17,54 @@ const socialImageAlt = 'Supplied hero screenshot of an independent Revolut-inspi
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!-- stable-google-viewport:start -->
+<script is:inline>
+(() => {
+  const ua = navigator.userAgent || '';
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  if (!ios || !/GSA\/|CriOS\//i.test(ua)) return;
+
+  const root = document.documentElement;
+  let width = window.innerWidth;
+  let resizeTimer;
+
+  const capture = () => {
+    const small = document.createElement('div');
+    const large = document.createElement('div');
+    const probeStyle = 'position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;overflow:hidden;';
+    small.style.cssText = probeStyle + 'height:100vh;height:100svh;';
+    large.style.cssText = probeStyle + 'height:100vh;';
+    root.appendChild(small);
+    root.appendChild(large);
+    const fallback = window.innerHeight || root.clientHeight || 1;
+    const smallHeight = small.getBoundingClientRect().height || fallback;
+    const largeHeight = large.getBoundingClientRect().height || fallback;
+    small.remove();
+    large.remove();
+    root.style.setProperty('--stable-svh', `${smallHeight / 100}px`);
+    root.style.setProperty('--stable-vh', `${largeHeight / 100}px`);
+    root.style.setProperty('--stable-viewport-height', `${fallback}px`);
+    root.classList.add('stable-google-viewport');
+    root.classList.toggle('stable-google-short', smallHeight <= 650);
+  };
+
+  const resize = () => {
+    window.clearTimeout(resizeTimer);
+    if (window.innerWidth === width) return;
+    resizeTimer = window.setTimeout(() => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      capture();
+      window.dispatchEvent(new Event('stableviewportchange'));
+    }, 150);
+  };
+
+  capture();
+  window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('pageshow', resize, { passive: true });
+})();
+</script>
+<!-- stable-google-viewport:end -->
 <link rel="preload" as="image" href={photo('surf-mobile',640)} imagesrcset={`${photo('surf-mobile',640)} 640w, ${photo('surf-mobile',960)} 960w`} imagesizes="100vw" media="(max-width: 600px)" fetchpriority="high"/>
 <link rel="preload" as="image" href={photo('surf',1600)} imagesrcset={`${photo('surf',960)} 960w, ${photo('surf',1600)} 1600w, ${photo('surf',3200)} 3200w`} imagesizes="100vw" media="(min-width: 601px)" fetchpriority="high"/>
 <meta name="theme-color" content="#111114"/>

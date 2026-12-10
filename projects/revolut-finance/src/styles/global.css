@@ -224,7 +224,7 @@ p {
 }
 .hero {
   min-height: 790px;
-  height: calc(100svh - 82px);
+  height: calc(calc(100 * var(--stable-svh, 1svh)) - 82px);
   max-height: 1080px;
   position: relative;
   display: grid;

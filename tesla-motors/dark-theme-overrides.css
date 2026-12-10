@@ -448,7 +448,7 @@ body.model-viewer-open .model-viewer.is-open .model-viewer__details {
   inset: 22px 22px auto auto !important;
   width: min(390px, calc(100vw - 44px)) !important;
   min-width: 0 !important;
-  max-height: calc(100svh - 44px) !important;
+  max-height: calc(calc(var(--stable-svh, 1svh) * 100) - 44px) !important;
   overflow-y: auto !important;
   padding: 22px !important;
   border: 1px solid rgba(230, 237, 246, .2) !important;
@@ -579,7 +579,7 @@ body.model-viewer-open .model-viewer.is-open .model-viewer__details .viewer-clos
     justify-content: flex-end !important;
     width: 100% !important;
     height: 100vh !important;
-    height: 100svh !important;
+    height: calc(var(--stable-svh, 1svh) * 100) !important;
     height: 100dvh !important;
     max-height: 100dvh !important;
     min-height: 100dvh !important;
@@ -633,7 +633,7 @@ body.model-viewer-open .model-viewer.is-open .model-viewer__details .viewer-clos
 
   @supports (height: 1svh) {
     .night-drive {
-      height: 78svh !important;
+      height: calc(var(--stable-svh, 1svh) * 78) !important;
     }
   }
 }
@@ -650,7 +650,7 @@ body.model-viewer-open .model-viewer.is-open .model-viewer__details .viewer-clos
 
   .scroll-transition {
     height: 100vh !important;
-    height: 100svh !important;
+    height: calc(var(--stable-svh, 1svh) * 100) !important;
     bottom: auto !important;
   }
 
