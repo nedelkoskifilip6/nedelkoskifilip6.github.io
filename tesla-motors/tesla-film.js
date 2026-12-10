@@ -35,6 +35,8 @@
 
   const requestedLoad = new WeakSet();
   const prepareVideo = (video) => {
+    const poster = video.dataset.poster;
+    if (poster && !video.poster) video.poster = poster;
     video.preload = 'auto';
     if (!requestedLoad.has(video)) {
       requestedLoad.add(video);
