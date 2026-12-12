@@ -81,13 +81,15 @@ const socialImageAlt = 'Supplied hero screenshot of an independent Revolut-inspi
   // A native toolbar preference; LinkedIn owns the actual URL label styling.
   const scheme = document.createElement('meta');
   scheme.name = 'color-scheme';
-  scheme.content = 'dark';
+  scheme.content = 'light';
   document.head.appendChild(scheme);
+  const theme = document.querySelector('meta[name="theme-color"]');
+  if (theme) theme.content = '#ffffff';
 })();
 </script>
 <style is:inline>
 html.linkedin-in-app,
-html.linkedin-in-app body { background: #111114; color-scheme: dark; }
+html.linkedin-in-app body { background: #fff; color-scheme: light; }
 html.linkedin-in-app body > * { color-scheme: light; }
 html.linkedin-in-app #google-scroll-surface { background: #fff; }
 html.linkedin-in-app .hero {
