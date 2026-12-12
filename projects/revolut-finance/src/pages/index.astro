@@ -72,6 +72,28 @@ const socialImageAlt = 'Supplied hero screenshot of an independent Revolut-inspi
 <link rel="preload" as="image" href={photo('surf-mobile',640)} imagesrcset={`${photo('surf-mobile',640)} 640w, ${photo('surf-mobile',960)} 960w`} imagesizes="100vw" media="(max-width: 600px)" fetchpriority="high"/>
 <link rel="preload" as="image" href={photo('surf',1600)} imagesrcset={`${photo('surf',960)} 960w, ${photo('surf',1600)} 1600w, ${photo('surf',3200)} 3200w`} imagesizes="100vw" media="(min-width: 601px)" fetchpriority="high"/>
 <meta name="theme-color" content="#111114"/>
+<!-- LinkedIn's mobile webview can expose a few extra pixels below 100svh. -->
+<script is:inline>
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains('stable-google-viewport') || !/\bLinkedInApp\b/i.test(navigator.userAgent || '')) return;
+  root.classList.add('linkedin-in-app');
+  // A native toolbar preference; LinkedIn owns the actual URL label styling.
+  const scheme = document.createElement('meta');
+  scheme.name = 'color-scheme';
+  scheme.content = 'dark';
+  document.head.appendChild(scheme);
+})();
+</script>
+<style is:inline>
+html.linkedin-in-app,
+html.linkedin-in-app body { background: #111114; color-scheme: dark; }
+html.linkedin-in-app body > * { color-scheme: light; }
+html.linkedin-in-app #google-scroll-surface { background: #fff; }
+html.linkedin-in-app .hero {
+  height: max(calc(100 * var(--stable-svh, 1svh)), var(--stable-viewport-height, 100svh));
+}
+</style>
 <meta name="description" content="An independent Revolut-inspired fintech portfolio concept by Filip Nedelkoski. Explore interactive savings, security and investment demonstrations."/>
 <link rel="canonical" href="https://nedelkoskifilip6.github.io/revolut-finance/"/>
 <link rel="icon" type="image/png" sizes="64x64" href={`${assetBase}/icon-check-rounded.png?test=safari-corners-01`}/>
