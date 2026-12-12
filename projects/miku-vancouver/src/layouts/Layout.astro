@@ -70,6 +70,22 @@ const { title = 'Miku Vancouver — The Art of Aburi', description = 'An indepen
 <!-- stable-google-viewport:end -->
     <style is:inline set:html={googleScrollStyles}></style>
     <meta name="theme-color" content="#111111" /><meta name="description" content={description} />
+    <script is:inline>
+    (() => {
+      if (!document.documentElement.classList.contains('stable-google-viewport')) return;
+      const theme = document.querySelector('meta[name="theme-color"]');
+      if (theme) theme.content = '#ffffff';
+      const scheme = document.createElement('meta');
+      scheme.name = 'color-scheme';
+      scheme.content = 'light';
+      document.head.appendChild(scheme);
+    })();
+    </script>
+    <style is:inline>
+      html.stable-google-viewport,
+      html.stable-google-viewport body { background: #fff; color-scheme: light; }
+      html.stable-google-viewport #google-scroll-surface { background: var(--ivory, #f5f1e8); }
+    </style>
     {hero && <><link rel="preload" as="image" href={image('hero-salmon-wide-20261021')} media="(min-width: 701px)" fetchpriority="high" /><link rel="preload" as="image" href={image('hero-salmon-20261021', true)} media="(max-width: 700px)" fetchpriority="high" /></>}
     {hero && <HeroStartup />}
     <title>{title}</title><link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
