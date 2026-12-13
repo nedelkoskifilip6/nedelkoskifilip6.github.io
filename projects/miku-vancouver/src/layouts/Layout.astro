@@ -19,6 +19,8 @@ const { title = 'Miku Vancouver — The Art of Aburi', description = 'An indepen
 <html lang="en">
   <head>
     <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
     <!-- stable-google-viewport:start -->
 <script is:inline>
 (() => {
@@ -69,18 +71,7 @@ const { title = 'Miku Vancouver — The Art of Aburi', description = 'An indepen
 </script>
 <!-- stable-google-viewport:end -->
     <style is:inline set:html={googleScrollStyles}></style>
-    <meta name="theme-color" content="#111111" /><meta name="description" content={description} />
-    <script is:inline>
-    (() => {
-      if (!document.documentElement.classList.contains('stable-google-viewport')) return;
-      const theme = document.querySelector('meta[name="theme-color"]');
-      if (theme) theme.content = '#ffffff';
-      const scheme = document.createElement('meta');
-      scheme.name = 'color-scheme';
-      scheme.content = 'light';
-      document.head.appendChild(scheme);
-    })();
-    </script>
+    <meta name="description" content={description} />
     <style is:inline>
       html.stable-google-viewport,
       html.stable-google-viewport body { background: #fff; color-scheme: light; }
