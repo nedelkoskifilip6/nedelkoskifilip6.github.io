@@ -79,7 +79,46 @@ html:not(.stable-google-viewport).motion-lite .hero-bottom {
       if (theme) theme.content = '#111111';
       document.querySelector('meta[name="color-scheme"]')?.remove();
     }
-    </script><style>/* Lock the root only after the mobile scrollport is installed. */
+    </script><script>
+    (() => {
+      const root = document.documentElement;
+      const ua = navigator.userAgent || '';
+      const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      const safari = ios && /Version\/[\d.]+.*Safari\//i.test(ua)
+        && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|DuckDuckGo|Ddg|YaBrowser|YxiOS|Brave|LinkedIn|FBAN|FBAV|Instagram|Line\/|MicroMessenger/i.test(ua);
+      if (!root.classList.contains('stable-google-viewport') || !safari) return;
+
+      const theme = document.querySelector('meta[name="theme-color"]');
+      let scroller = null;
+      let atTop;
+      const sync = () => {
+        const position = scroller && scroller !== window ? scroller.scrollTop : window.scrollY;
+        const next = position <= 0;
+        if (next === atTop) return;
+        atTop = next;
+        root.classList.toggle('miku-safari-top', atTop);
+        if (theme) theme.content = atTop ? '#0b0b0b' : '#ffffff';
+      };
+      const bind = () => {
+        const next = document.getElementById('google-scroll-surface') || window;
+        if (scroller !== next) {
+          scroller?.removeEventListener('scroll', sync);
+          scroller = next;
+          scroller.addEventListener('scroll', sync, { passive: true });
+        }
+        sync();
+      };
+
+      // Set the opening tint before paint; follow the existing native scrollport.
+      sync();
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, { once: true });
+      else bind();
+      window.addEventListener('pageshow', bind, { passive: true });
+    })();
+    </script><style>
+      html.stable-google-viewport.miku-safari-top,
+      html.stable-google-viewport.miku-safari-top body { background-color: #0b0b0b; }
+    </style><style>/* Lock the root only after the mobile scrollport is installed. */
 html.stable-google-viewport.google-contained-scroll,
 html.stable-google-viewport.google-contained-scroll body {
   position: fixed;
