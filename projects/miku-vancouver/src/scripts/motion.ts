@@ -103,6 +103,12 @@ export function initMotion() {
         },
       } });
       openingTrigger = timeline.scrollTrigger;
+      if (stableGoogle) {
+        // Keep every staggered child hidden through the first mobile refresh.
+        timeline.set('.aburi-story .eyebrow, .aburi-story h2, .story-copy', {
+          y: 35, opacity: 0, immediateRender: true,
+        }, 0);
+      }
       timeline.to('.hero-content', { y: -65, opacity: 0, duration: .35, ease: 'power1.in' }, 0)
         .to('.hero-bottom', { opacity: 0, y: -15, duration: .25 }, .05)
         .to('.hero-image img', { scale: wide ? 1.10 : 1.04, xPercent: wide ? 19 : 0, yPercent: wide ? -2 : 0, duration: 1, ease: 'none' }, 0)
@@ -114,9 +120,15 @@ export function initMotion() {
           return `inset(${finalTopInset}% 6% 9% 6%)`;
         }, duration: .72, ease: 'power2.inOut' }, .18)
         .to('.hero-shade', { opacity: 0, duration: .55 }, .28)
-        .to('.aburi-story', { opacity: 1, duration: .2 }, .48)
-        .from('.aburi-story .eyebrow, .aburi-story h2, .story-copy', { y: 35, opacity: 0, stagger: .08, duration: .4, ease: 'power2.out' }, .5)
-        .to('.scene-progress span', { scaleY: 1, duration: 1, ease: 'none' }, 0);
+        .to('.aburi-story', { opacity: 1, duration: .2 }, .48);
+      if (stableGoogle) {
+        timeline.to('.aburi-story .eyebrow, .aburi-story h2, .story-copy', {
+          y: 0, opacity: 1, stagger: .08, duration: .4, ease: 'power2.out', lazy: false,
+        }, .5);
+      } else {
+        timeline.from('.aburi-story .eyebrow, .aburi-story h2, .story-copy', { y: 35, opacity: 0, stagger: .08, duration: .4, ease: 'power2.out' }, .5);
+      }
+      timeline.to('.scene-progress span', { scaleY: 1, duration: 1, ease: 'none' }, 0);
     }
 
     gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(el => {
