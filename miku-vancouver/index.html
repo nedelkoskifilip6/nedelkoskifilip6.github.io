@@ -90,35 +90,81 @@ html:not(.stable-google-viewport).motion-lite .hero-bottom {
 
       const theme = document.querySelector('meta[name="theme-color"]');
       let scroller = null;
+      let sample = null;
       let atTop;
+      let firstFrame = 0;
+      let secondFrame = 0;
+      root.classList.add('miku-safari-chrome');
+      const refreshTint = () => {
+        if (!sample) return;
+        cancelAnimationFrame(firstFrame);
+        cancelAnimationFrame(secondFrame);
+        // Re-sample Safari's cached edge without painting a strip or moving content.
+        sample.style.height = '12px';
+        firstFrame = requestAnimationFrame(() => {
+          firstFrame = 0;
+          secondFrame = requestAnimationFrame(() => {
+            secondFrame = 0;
+            sample.style.removeProperty('height');
+          });
+        });
+      };
       const sync = () => {
         const position = scroller && scroller !== window ? scroller.scrollTop : window.scrollY;
-        const next = position <= 0;
-        if (next === atTop) return;
+        // Safari can settle within a fractional pixel of the top.
+        const next = position <= 1;
+        if (next === atTop) return false;
         atTop = next;
         root.classList.toggle('miku-safari-top', atTop);
         if (theme) theme.content = atTop ? '#0b0b0b' : '#ffffff';
+        refreshTint();
+        return true;
+      };
+      const settle = () => {
+        if (!sync() && atTop) refreshTint();
       };
       const bind = () => {
+        if (!sample && document.body) {
+          sample = document.createElement('div');
+          sample.id = 'miku-safari-status-tint';
+          sample.setAttribute('aria-hidden', 'true');
+          document.body.prepend(sample);
+        }
         const next = document.getElementById('google-scroll-surface') || window;
         if (scroller !== next) {
           scroller?.removeEventListener('scroll', sync);
+          scroller?.removeEventListener('scrollend', settle);
           scroller = next;
           scroller.addEventListener('scroll', sync, { passive: true });
+          scroller.addEventListener('scrollend', settle, { passive: true });
         }
-        sync();
+        if (!sync()) refreshTint();
       };
 
-      // Set the opening tint before paint; follow the existing native scrollport.
       sync();
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, { once: true });
       else bind();
       window.addEventListener('pageshow', bind, { passive: true });
+      window.addEventListener('pagehide', () => {
+        cancelAnimationFrame(firstFrame);
+        cancelAnimationFrame(secondFrame);
+        sample?.style.removeProperty('height');
+      }, { passive: true });
     })();
-    </script><style>
-      html.stable-google-viewport.miku-safari-top,
-      html.stable-google-viewport.miku-safari-top body { background-color: #0b0b0b; }
-    </style><style>/* Lock the root only after the mobile scrollport is installed. */
+    </script><style>  html.stable-google-viewport.miku-safari-top,
+  html.stable-google-viewport.miku-safari-top body { background-color: #0b0b0b; }
+  @supports (-webkit-background-clip: text) {
+    html.stable-google-viewport.miku-safari-chrome #miku-safari-status-tint {
+      position: fixed; top: 0; left: 0; right: 0; height: 11px;
+      z-index: 2147483647; border: 0; padding: 0; margin: 0; outline: 0; box-shadow: none;
+      background-color: #ffffff; -webkit-background-clip: text; background-clip: text;
+      color: transparent; pointer-events: none; user-select: none;
+    }
+    html.stable-google-viewport.miku-safari-chrome.miku-safari-top #miku-safari-status-tint {
+      background-color: #0b0b0b;
+    }
+  }
+</style><style>/* Lock the root only after the mobile scrollport is installed. */
 html.stable-google-viewport.google-contained-scroll,
 html.stable-google-viewport.google-contained-scroll body {
   position: fixed;

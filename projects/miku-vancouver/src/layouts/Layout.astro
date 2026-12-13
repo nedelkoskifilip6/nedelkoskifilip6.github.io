@@ -9,6 +9,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import HeroStartup from '../components/HeroStartup.astro';
 import googleScrollStyles from '../styles/google-scroll-surface.css?raw';
+import safariChromeStyles from '../styles/safari-chrome.css?raw';
 import installGoogleScrollSurface from '../scripts/google-scroll-surface.js?raw';
 import { image, path } from '../data/site';
 interface Props { title?: string; description?: string; hero?: boolean; }
@@ -123,36 +124,69 @@ html:not(.stable-google-viewport).motion-lite .hero-bottom {
 
       const theme = document.querySelector('meta[name="theme-color"]');
       let scroller = null;
+      let sample = null;
       let atTop;
+      let firstFrame = 0;
+      let secondFrame = 0;
+      root.classList.add('miku-safari-chrome');
+      const refreshTint = () => {
+        if (!sample) return;
+        cancelAnimationFrame(firstFrame);
+        cancelAnimationFrame(secondFrame);
+        // Re-sample Safari's cached edge without painting a strip or moving content.
+        sample.style.height = '12px';
+        firstFrame = requestAnimationFrame(() => {
+          firstFrame = 0;
+          secondFrame = requestAnimationFrame(() => {
+            secondFrame = 0;
+            sample.style.removeProperty('height');
+          });
+        });
+      };
       const sync = () => {
         const position = scroller && scroller !== window ? scroller.scrollTop : window.scrollY;
-        const next = position <= 0;
-        if (next === atTop) return;
+        // Safari can settle within a fractional pixel of the top.
+        const next = position <= 1;
+        if (next === atTop) return false;
         atTop = next;
         root.classList.toggle('miku-safari-top', atTop);
         if (theme) theme.content = atTop ? '#0b0b0b' : '#ffffff';
+        refreshTint();
+        return true;
+      };
+      const settle = () => {
+        if (!sync() && atTop) refreshTint();
       };
       const bind = () => {
+        if (!sample && document.body) {
+          sample = document.createElement('div');
+          sample.id = 'miku-safari-status-tint';
+          sample.setAttribute('aria-hidden', 'true');
+          document.body.prepend(sample);
+        }
         const next = document.getElementById('google-scroll-surface') || window;
         if (scroller !== next) {
           scroller?.removeEventListener('scroll', sync);
+          scroller?.removeEventListener('scrollend', settle);
           scroller = next;
           scroller.addEventListener('scroll', sync, { passive: true });
+          scroller.addEventListener('scrollend', settle, { passive: true });
         }
-        sync();
+        if (!sync()) refreshTint();
       };
 
-      // Set the opening tint before paint; follow the existing native scrollport.
       sync();
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, { once: true });
       else bind();
       window.addEventListener('pageshow', bind, { passive: true });
+      window.addEventListener('pagehide', () => {
+        cancelAnimationFrame(firstFrame);
+        cancelAnimationFrame(secondFrame);
+        sample?.style.removeProperty('height');
+      }, { passive: true });
     })();
     </script>
-    <style is:inline>
-      html.stable-google-viewport.miku-safari-top,
-      html.stable-google-viewport.miku-safari-top body { background-color: #0b0b0b; }
-    </style>
+    <style is:inline set:html={safariChromeStyles}></style>
     <!-- miku-safari-top-bar:end -->
     </>}
     <style is:inline set:html={googleScrollStyles}></style>
