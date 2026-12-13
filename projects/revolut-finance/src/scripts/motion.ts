@@ -25,8 +25,10 @@ export function initializeMotion() {
   let media = gsap.matchMedia();
   let disposed = false;
   const configureScene = () => {
-  media.revert();
-  media = gsap.matchMedia();
+  if (stableGoogle) {
+    media.revert();
+    media = gsap.matchMedia();
+  }
   media.add({
     desktop: '(min-width: 801px)',
     tablet: '(min-width: 601px) and (max-width: 800px)',

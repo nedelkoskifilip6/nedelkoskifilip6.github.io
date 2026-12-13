@@ -70,6 +70,14 @@ const { title = 'Miku Vancouver — The Art of Aburi', description = 'An indepen
 })();
 </script>
 <!-- stable-google-viewport:end -->
+    <script is:inline>
+    // Keep the original desktop theme; mobile receives static white hints first.
+    if (!document.documentElement.classList.contains('stable-google-viewport')) {
+      const theme = document.querySelector('meta[name="theme-color"]');
+      if (theme) theme.content = '#111111';
+      document.querySelector('meta[name="color-scheme"]')?.remove();
+    }
+    </script>
     <style is:inline set:html={googleScrollStyles}></style>
     <meta name="description" content={description} />
     <style is:inline>

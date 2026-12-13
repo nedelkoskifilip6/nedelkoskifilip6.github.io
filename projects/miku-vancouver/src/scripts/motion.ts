@@ -39,8 +39,10 @@ export function initMotion() {
     ? parseFloat(getComputedStyle(header).getPropertyValue(`--header-${state}-height`)) : 0;
   let media = gsap.matchMedia();
   const configureScene = () => {
-  media.revert();
-  media = gsap.matchMedia();
+  if (stableGoogle) {
+    media.revert();
+    media = gsap.matchMedia();
+  }
   media.add({ desktop: '(min-width: 901px)', landscape: stableGoogle ? '(min-width: 601px)' : '(min-width: 601px) and (min-aspect-ratio: 23/20)', mobile: '(max-width: 900px)', short: stableGoogle ? 'all' : '(max-height: 479px)', reduce: '(prefers-reduced-motion: reduce)' }, context => {
     const { desktop, reduce } = context.conditions!;
     const landscape = context.conditions!.landscape && (!stableGoogle || window.innerWidth / viewportHeight() >= 23 / 20);
