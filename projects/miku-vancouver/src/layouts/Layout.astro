@@ -69,6 +69,38 @@ const { title = 'Miku Vancouver — The Art of Aburi', description = 'An indepen
   window.addEventListener('pageshow', resize, { passive: true });
 })();
 </script>
+<!-- desktop-viewport-fill:start -->
+<script is:inline>
+(() => {
+  const root = document.documentElement;
+  if (root.classList.contains('stable-google-viewport')) return;
+
+  // Desktop heroes fill the visible window, including after a Safari resize.
+  const capture = () => {
+    const height = window.innerHeight || root.clientHeight;
+    if (height > 0) root.style.setProperty('--desktop-viewport-height', `${height}px`);
+  };
+  capture();
+  window.addEventListener('resize', capture, { passive: true });
+  window.addEventListener('pageshow', capture, { passive: true });
+})();
+</script>
+<style is:inline>
+html:not(.stable-google-viewport):not(.motion-lite) .opening-pin {
+  height: var(--desktop-viewport-height, 100vh);
+  min-height: 0;
+  max-height: none;
+}
+html:not(.stable-google-viewport).motion-lite .hero-image,
+html:not(.stable-google-viewport).motion-lite .hero-content {
+  height: var(--desktop-viewport-height, 100vh);
+  min-height: 0;
+}
+html:not(.stable-google-viewport).motion-lite .hero-bottom {
+  top: calc(var(--desktop-viewport-height, 100vh) - 63px);
+}
+</style>
+<!-- desktop-viewport-fill:end -->
 <!-- stable-google-viewport:end -->
     <script is:inline>
     // Keep the original desktop theme; mobile receives static white hints first.
