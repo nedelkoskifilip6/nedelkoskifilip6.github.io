@@ -6,6 +6,42 @@
     <meta name="theme-color" content="#171e28">
     <style>html, body { margin: 0; background: #171e28; color: #f7f5ef; color-scheme: only dark; }</style>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script id="mobile-viewport-sizing">
+      (() => {
+        const mobile = window.matchMedia("(max-width: 560px)");
+        const root = document.documentElement;
+        const viewport = window.visualViewport;
+        const property = "--mobile-viewport-height";
+        let frame = 0;
+
+        function updateHeight() {
+          if (!mobile.matches) {
+            if (root.style.getPropertyValue(property)) root.style.removeProperty(property);
+            return;
+          }
+          if (viewport && Math.abs(viewport.scale - 1) > 0.01) return;
+          const height = viewport && viewport.height > 0 ? viewport.height : window.innerHeight;
+          if (!Number.isFinite(height) || height <= 0) return;
+          const value = Math.round(height) + "px";
+          if (root.style.getPropertyValue(property) !== value) root.style.setProperty(property, value);
+        }
+
+        function scheduleUpdate() {
+          if (frame) return;
+          frame = window.requestAnimationFrame(() => {
+            frame = 0;
+            updateHeight();
+          });
+        }
+
+        updateHeight();
+        window.addEventListener("resize", scheduleUpdate, { passive: true });
+        window.addEventListener("pageshow", scheduleUpdate);
+        if (viewport) viewport.addEventListener("resize", scheduleUpdate, { passive: true });
+        if (mobile.addEventListener) mobile.addEventListener("change", scheduleUpdate);
+        else mobile.addListener(scheduleUpdate);
+      })();
+    </script>
     <title>Independent Concept</title>
     <link rel="canonical" href="https://nedelkoskifilip6.github.io/">
     <link rel="image_src" href="https://nedelkoskifilip6.github.io/portfolio-assets/portfolio-share-20261214-v4.jpg">
@@ -161,7 +197,13 @@
       .contact-label { display: block; margin-bottom: 0.375rem; color: #b8bdc5; font-size: 0.9375rem; line-height: 1.4; }
       .contact-value { display: block; font-size: 1.0625rem; line-height: 1.5; overflow-wrap: anywhere; }
       @media (max-width: 560px) {
-        body { padding: 1.25rem 0.5rem; }
+        body {
+          padding: 1.25rem 0.5rem;
+          min-height: var(--mobile-viewport-height, 100vh);
+        }
+        @supports (min-height: 100dvh) {
+          body { min-height: var(--mobile-viewport-height, 100dvh); }
+        }
         .portfolio-panel {
           width: min(calc(100% - 1rem), 21rem);
           padding: 1.25rem 1rem 1.125rem;
