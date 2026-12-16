@@ -10,9 +10,15 @@ export function initMotion() {
   ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true,
     ...(stableGoogle ? { autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load' } : {}),
   });
-  const viewportHeight = () => stableGoogle
-    ? parseFloat(document.documentElement.style.getPropertyValue('--stable-viewport-height')) || window.innerHeight
-    : window.innerHeight;
+  const viewportHeight = () => {
+    if (document.documentElement.classList.contains('desktop-proportional')) {
+      const openingHeight = document.querySelector<HTMLElement>('.opening-pin')?.getBoundingClientRect().height;
+      if (openingHeight && openingHeight > 0) return openingHeight;
+    }
+    return stableGoogle
+      ? parseFloat(document.documentElement.style.getPropertyValue('--stable-viewport-height')) || window.innerHeight
+      : window.innerHeight;
+  };
   const header = document.querySelector<HTMLElement>('.site-header:not(.header-solid)');
   // This variable is owned by the rendered Hero scene, never by a fixed scroll offset.
   const setHeaderProgress = (progress: number) => {
@@ -35,8 +41,14 @@ export function initMotion() {
     header?.style.removeProperty('--header-surface');
     header?.classList.remove('is-scrolled');
   };
-  const headerHeight = (state: 'open' | 'solid') => header
-    ? parseFloat(getComputedStyle(header).getPropertyValue(`--header-${state}-height`)) : 0;
+  const headerHeight = (state: 'open' | 'solid') => {
+    if (!header) return 0;
+    if (document.documentElement.classList.contains('desktop-proportional')) {
+      const scale = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--desktop-scale')) || 1;
+      return (state === 'open' ? 100 : 78) * scale;
+    }
+    return parseFloat(getComputedStyle(header).getPropertyValue(`--header-${state}-height`));
+  };
   let media = gsap.matchMedia();
   const configureScene = () => {
   if (stableGoogle) {
@@ -46,10 +58,10 @@ export function initMotion() {
   media.add({ desktop: '(min-width: 901px)', landscape: stableGoogle ? '(min-width: 601px)' : '(min-width: 601px) and (min-aspect-ratio: 23/20)', mobile: '(max-width: 900px)', short: stableGoogle ? 'all' : '(max-height: 479px)', reduce: '(prefers-reduced-motion: reduce)' }, context => {
     const { desktop, reduce } = context.conditions!;
     const landscape = context.conditions!.landscape && (!stableGoogle || window.innerWidth / viewportHeight() >= 23 / 20);
-    const short = stableGoogle
+    const short = !document.documentElement.classList.contains('desktop-proportional') && (stableGoogle
       ? parseFloat(document.documentElement.style.getPropertyValue('--stable-svh')) * 100 <= 479
-      : context.conditions!.short;
-    const wide = desktop || landscape;
+      : context.conditions!.short);
+    const wide = document.documentElement.classList.contains('desktop-proportional') || desktop || landscape;
     const lowPower = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
     const lite = reduce || lowPower < 4 || short;
     const story = document.querySelector<HTMLElement>('.aburi-story');
