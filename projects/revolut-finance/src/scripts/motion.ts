@@ -37,9 +37,7 @@ export function initializeMotion() {
     reduce: '(prefers-reduced-motion: reduce)',
     short: stableGoogle ? 'all' : '(max-height: 650px)',
   }, context => {
-    const short = !document.documentElement.classList.contains('desktop-proportional') && (stableGoogle
-      ? document.documentElement.classList.contains('stable-google-short')
-      : context.conditions?.short);
+    const short = stableGoogle ? document.documentElement.classList.contains('stable-google-short') : context.conditions?.short;
     if (context.conditions?.reduce || short) return;
     const mobile = !!context.conditions?.mobile;
     let contextActive = true;

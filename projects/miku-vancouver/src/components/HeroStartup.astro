@@ -29,9 +29,9 @@ const startupStyles = `
   }
   // Match the later motion setup before the first layout, including reduced motion.
   const stableGoogle = document.documentElement.classList.contains('stable-google-viewport');
-  const shortViewport = !document.documentElement.classList.contains('desktop-proportional') && (stableGoogle
+  const shortViewport = stableGoogle
     ? parseFloat(document.documentElement.style.getPropertyValue('--stable-svh')) * 100 <= 479
-    : matchMedia('(max-height: 479px)').matches);
+    : matchMedia('(max-height: 479px)').matches;
   document.documentElement.classList.toggle('motion-lite',
     matchMedia('(prefers-reduced-motion: reduce)').matches || shortViewport ||
     (navigator.deviceMemory ?? 8) < 4);

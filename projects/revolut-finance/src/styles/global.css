@@ -1745,71 +1745,72 @@ footer {
   color: #818181;
 }
 @media (min-width: 1600px) {
-  :where(html:not(.desktop-proportional)) .section {
+  .section {
     padding-left: max(8%, calc((100vw - 1300px) / 2));
     padding-right: max(8%, calc((100vw - 1300px) / 2));
   }
-  :where(html:not(.desktop-proportional)) .hero {
+  .hero {
     padding-left: max(8%, calc((100vw - 1300px) / 2));
     padding-right: max(8%, calc((100vw - 1300px) / 2));
   }
 }
 @media (max-width: 1100px) {
-  :where(html:not(.desktop-proportional)) .nav-links,:where(html:not(.desktop-proportional)) .nav-actions {
+  .nav-links,
+  .nav-actions {
     gap: 18px;
   }
-  :where(html:not(.desktop-proportional)) .hero {
+  .hero {
     padding-left: 6%;
     padding-right: 6%;
     min-height: 740px;
   }
-  :where(html:not(.desktop-proportional)) .hero-actions {
+  .hero-actions {
     gap: 16px;
     flex-wrap: wrap;
   }
-  :where(html:not(.desktop-proportional)) .phone-wrap {
+  .phone-wrap {
     margin-left: 35px;
   }
-  :where(html:not(.desktop-proportional)) .tag-one {
+  .tag-one {
     left: -25px;
   }
-  :where(html:not(.desktop-proportional)) .tag-two {
+  .tag-two {
     right: -25px;
   }
-  :where(html:not(.desktop-proportional)) .section {
+  .section {
     padding: 90px 6%;
   }
-  :where(html:not(.desktop-proportional)) .split {
+  .split {
     gap: 50px;
   }
-  :where(html:not(.desktop-proportional)) .banking-grid {
+  .banking-grid {
     gap: 30px;
   }
-  :where(html:not(.desktop-proportional)) .plan-grid {
+  .plan-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  :where(html:not(.desktop-proportional)) .savings-calculator {
+  .savings-calculator {
     gap: 50px;
   }
-  :where(html:not(.desktop-proportional)) .goal-card {
+  .goal-card {
     padding: 23px;
   }
-  :where(html:not(.desktop-proportional)) .goal-card h3 {
+  .goal-card h3 {
     font-size: 21px;
   }
-  :where(html:not(.desktop-proportional)) .categories {
+  .categories {
     gap: 10px;
   }
 }
 @media (max-width: 800px) {
-  :where(html:not(.desktop-proportional)) .nav {
+  .nav {
     height: 72px;
     padding: 0 5%;
   }
-  :where(html:not(.desktop-proportional)) .nav-links {
+  .nav-links {
     display: none;
   }
-  :where(html:not(.desktop-proportional)) .nav-links.open {
+  .nav-links.open {
     display: flex;
     position: absolute;
     top: 72px;
@@ -1822,618 +1823,620 @@ footer {
     box-shadow: 0 15px 25px #0001;
     gap: 8px;
   }
-  :where(html:not(.desktop-proportional)) .nav-links.open > a {
+  .nav-links.open > a {
     padding: 15px 0;
   }
-  :where(html:not(.desktop-proportional)) .dropdown {
+  .dropdown {
     position: static;
     width: 100%;
     margin-bottom: 10px;
   }
-  :where(html:not(.desktop-proportional)) .menu {
+  .menu {
     display: block;
     padding: 5px;
   }
-  :where(html:not(.desktop-proportional)) .login {
+  .login {
     display: none;
   }
-  :where(html:not(.desktop-proportional)) .nav-actions {
+  .nav-actions {
     gap: 12px;
   }
-  :where(html:not(.desktop-proportional)) .brand {
+  .brand {
     font-size: 30px;
   }
-  :where(html:not(.desktop-proportional)) .hero {
+  .hero {
     height: auto;
     min-height: 0;
     padding: 60px 6% 80px;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
-  :where(html:not(.desktop-proportional)) h1 {
+  h1 {
     font-size: 72px;
   }
-  :where(html:not(.desktop-proportional)) .hero-text > p {
+  .hero-text > p {
     font-size: 12px;
   }
-  :where(html:not(.desktop-proportional)) .hero .eyebrow {
+  .hero .eyebrow {
     font-size: 7px;
   }
-  :where(html:not(.desktop-proportional)) .hero-actions {
+  .hero-actions {
     gap: 12px;
     flex-direction: column;
     align-items: start;
   }
-  :where(html:not(.desktop-proportional)) .hero-actions .button {
+  .hero-actions .button {
     padding: 16px 20px;
     font-size: 11px;
   }
-  :where(html:not(.desktop-proportional)) .hero-actions .text-button {
+  .hero-actions .text-button {
     font-size: 10px;
   }
-  :where(html:not(.desktop-proportional)) .hero-note {
+  .hero-note {
     margin-top: 30px;
     font-size: 8px;
   }
-  :where(html:not(.desktop-proportional)) .phone-wrap {
+  .phone-wrap {
     scale: 0.82;
     margin-left: 0;
   }
-  :where(html:not(.desktop-proportional)) .floating-tag {
+  .floating-tag {
     scale: 0.8;
     transform-origin: center;
     min-width: 180px;
     padding: 13px;
   }
-  :where(html:not(.desktop-proportional)) .tag-one {
+  .tag-one {
     top: 16%;
     left: -30px;
   }
-  :where(html:not(.desktop-proportional)) .tag-two {
+  .tag-two {
     right: -40px;
     bottom: 10%;
   }
-  :where(html:not(.desktop-proportional)) .orbital-ring {
+  .orbital-ring {
     left: -90px;
     top: 8%;
     width: 400px;
     height: 480px;
   }
-  :where(html:not(.desktop-proportional)) .ring-two {
+  .ring-two {
     left: -150px;
     width: 550px;
     height: 610px;
     top: -5%;
   }
-  :where(html:not(.desktop-proportional)) .visual-caption {
+  .visual-caption {
     display: none;
   }
-  :where(html:not(.desktop-proportional)) .hero-index {
+  .hero-index {
     font-size: 6px;
   }
-  :where(html:not(.desktop-proportional)) .concept-strip {
+  .concept-strip {
     padding: 20px 6%;
     font-size: 9px;
   }
-  :where(html:not(.desktop-proportional)) .concept-strip > span {
+  .concept-strip > span {
     display: none;
   }
-  :where(html:not(.desktop-proportional)) .section-heading {
+  .section-heading {
     gap: 30px;
   }
-  :where(html:not(.desktop-proportional)) .section-heading > p {
+  .section-heading > p {
     font-size: 11px;
     max-width: 250px;
   }
-  :where(html:not(.desktop-proportional)) .dashboard {
+  .dashboard {
     padding: 25px;
   }
-  :where(html:not(.desktop-proportional)) .banking-grid {
+  .banking-grid {
     grid-template-columns: 1fr;
     gap: 30px;
   }
-  :where(html:not(.desktop-proportional)) .balance-grid strong {
+  .balance-grid strong {
     font-size: 30px;
   }
-  :where(html:not(.desktop-proportional)) .balance-mini strong {
+  .balance-mini strong {
     font-size: 24px;
   }
-  :where(html:not(.desktop-proportional)) .split {
+  .split {
     gap: 30px;
   }
-  :where(html:not(.desktop-proportional)) .section-copy > p {
+  .section-copy > p {
     font-size: 12px;
   }
-  :where(html:not(.desktop-proportional)) .exchange-panel {
+  .exchange-panel {
     padding: 20px;
   }
-  :where(html:not(.desktop-proportional)) .exchange-field {
+  .exchange-field {
     padding: 15px;
   }
-  :where(html:not(.desktop-proportional)) .exchange-field input,:where(html:not(.desktop-proportional)) .exchange-field output {
+  .exchange-field input,
+  .exchange-field output {
     font-size: 25px;
   }
-  :where(html:not(.desktop-proportional)) .rate {
+  .rate {
     flex-direction: column;
     gap: 2px;
   }
-  :where(html:not(.desktop-proportional)) .goal-grid {
+  .goal-grid {
     gap: 12px;
   }
-  :where(html:not(.desktop-proportional)) .goal-card {
+  .goal-card {
     padding: 19px 15px;
   }
-  :where(html:not(.desktop-proportional)) .goal-card h3 {
+  .goal-card h3 {
     font-size: 19px;
   }
-  :where(html:not(.desktop-proportional)) .goal-card .row-between {
+  .goal-card .row-between {
     flex-wrap: wrap;
   }
-  :where(html:not(.desktop-proportional)) .security-ui {
+  .security-ui {
     padding: 17px;
   }
-  :where(html:not(.desktop-proportional)) .security-controls > div {
+  .security-controls > div {
     gap: 8px;
   }
-  :where(html:not(.desktop-proportional)) .security-controls small {
+  .security-controls small {
     font-size: 7px;
   }
-  :where(html:not(.desktop-proportional)) .security-controls b {
+  .security-controls b {
     font-size: 9px;
   }
-  :where(html:not(.desktop-proportional)) .asset-grid {
+  .asset-grid {
     gap: 20px;
   }
-  :where(html:not(.desktop-proportional)) .footer-top {
+  .footer-top {
     gap: 25px;
   }
-  :where(html:not(.desktop-proportional)) .footer-top > div:first-child {
+  .footer-top > div:first-child {
     grid-column: 1/-1;
   }
-  :where(html:not(.desktop-proportional)) .footer-top {
+  .footer-top {
     grid-template-columns: repeat(3, 1fr);
   }
-  :where(html:not(.desktop-proportional)) .footer-bottom > span:nth-child(2) {
+  .footer-bottom > span:nth-child(2) {
     display: none;
   }
 }
 @media (max-width: 600px) {
-  :where(html:not(.desktop-proportional)) .hero {
+  .hero {
     grid-template-columns: 1fr;
     padding-top: 48px;
     padding-bottom: 65px;
     gap: 0;
   }
-  :where(html:not(.desktop-proportional)) .hero-text {
+  .hero-text {
     text-align: center;
   }
-  :where(html:not(.desktop-proportional)) .hero .eyebrow {
+  .hero .eyebrow {
     justify-content: center;
     font-size: 8px;
     margin-bottom: 20px;
   }
-  :where(html:not(.desktop-proportional)) h1 {
+  h1 {
     font-size: 78px;
     line-height: 0.95;
     margin-bottom: 22px;
   }
-  :where(html:not(.desktop-proportional)) .hero-text > p {
+  .hero-text > p {
     font-size: 12px;
   }
-  :where(html:not(.desktop-proportional)) .hero-actions {
+  .hero-actions {
     flex-direction: row;
     justify-content: center;
     align-items: center;
     margin-top: 25px;
     gap: 18px;
   }
-  :where(html:not(.desktop-proportional)) .hero-actions .button {
+  .hero-actions .button {
     font-size: 10px;
     padding: 15px 18px;
     gap: 14px;
   }
-  :where(html:not(.desktop-proportional)) .hero-actions .text-button {
+  .hero-actions .text-button {
     font-size: 9px;
     gap: 7px;
   }
-  :where(html:not(.desktop-proportional)) .hero-note {
+  .hero-note {
     display: none;
   }
-  :where(html:not(.desktop-proportional)) .hero-visual {
+  .hero-visual {
     height: 520px;
     margin-top: 10px;
   }
-  :where(html:not(.desktop-proportional)) .phone-wrap {
+  .phone-wrap {
     scale: 0.77;
     transform: rotate(6deg);
     margin: 0;
   }
-  :where(html:not(.desktop-proportional)) .tag-one {
+  .tag-one {
     left: -10px;
     top: 18%;
     scale: 0.69;
   }
-  :where(html:not(.desktop-proportional)) .tag-two {
+  .tag-two {
     right: -30px;
     bottom: 14%;
     scale: 0.69;
   }
-  :where(html:not(.desktop-proportional)) .orbital-ring {
+  .orbital-ring {
     width: 380px;
     height: 430px;
     left: calc(50% - 190px);
     top: 50px;
   }
-  :where(html:not(.desktop-proportional)) .ring-two {
+  .ring-two {
     width: 490px;
     height: 530px;
     left: calc(50% - 245px);
     top: 0;
   }
-  :where(html:not(.desktop-proportional)) .scroll-cue {
+  .scroll-cue {
     left: 6%;
     bottom: 22px;
     font-size: 7px;
   }
-  :where(html:not(.desktop-proportional)) .hero-index {
+  .hero-index {
     bottom: 25px;
     right: 6%;
     font-size: 6px;
   }
-  :where(html:not(.desktop-proportional)) .concept-strip {
+  .concept-strip {
     text-align: center;
     padding: 18px 6%;
     font-size: 8px;
   }
-  :where(html:not(.desktop-proportional)) .section {
+  .section {
     padding: 70px 6%;
   }
-  :where(html:not(.desktop-proportional)) .section-heading {
+  .section-heading {
     display: block;
     margin-bottom: 30px;
   }
-  :where(html:not(.desktop-proportional)) .section-heading h2 {
+  .section-heading h2 {
     font-size: 44px;
   }
-  :where(html:not(.desktop-proportional)) .section-heading > p {
+  .section-heading > p {
     margin-top: 22px;
     max-width: 100%;
     font-size: 12px;
   }
-  :where(html:not(.desktop-proportional)) .eyebrow {
+  .eyebrow {
     font-size: 8px;
     margin-bottom: 18px;
   }
-  :where(html:not(.desktop-proportional)) .dashboard {
+  .dashboard {
     padding: 22px 18px;
     border-radius: 18px;
   }
-  :where(html:not(.desktop-proportional)) .dashboard-header {
+  .dashboard-header {
     align-items: start;
     gap: 10px;
   }
-  :where(html:not(.desktop-proportional)) .dashboard-header h3 {
+  .dashboard-header h3 {
     font-size: 16px;
     line-height: 1.2;
     max-width: 180px;
   }
-  :where(html:not(.desktop-proportional)) .badge {
+  .badge {
     font-size: 7px;
     padding: 6px 8px;
   }
-  :where(html:not(.desktop-proportional)) .label {
+  .label {
     font-size: 7px;
   }
-  :where(html:not(.desktop-proportional)) .balance-grid {
+  .balance-grid {
     margin: 25px 0;
   }
-  :where(html:not(.desktop-proportional)) .balance-grid strong {
+  .balance-grid strong {
     font-size: 25px;
   }
-  :where(html:not(.desktop-proportional)) .balance-mini {
+  .balance-mini {
     padding-left: 20px;
   }
-  :where(html:not(.desktop-proportional)) .balance-mini strong {
+  .balance-mini strong {
     font-size: 20px;
     margin-top: 13px;
   }
-  :where(html:not(.desktop-proportional)) .balance-grid > div > span {
+  .balance-grid > div > span {
     font-size: 9px;
   }
-  :where(html:not(.desktop-proportional)) .balance-grid small {
+  .balance-grid small {
     font-size: 8px;
   }
-  :where(html:not(.desktop-proportional)) .chart {
+  .chart {
     height: 170px;
   }
-  :where(html:not(.desktop-proportional)) .dashboard-goal {
+  .dashboard-goal {
     padding: 15px 12px;
     gap: 10px;
     margin-top: 24px;
     font-size: 9px;
   }
-  :where(html:not(.desktop-proportional)) .dashboard-goal small {
+  .dashboard-goal small {
     font-size: 7px;
   }
-  :where(html:not(.desktop-proportional)) .dashboard-goal > span {
+  .dashboard-goal > span {
     font-size: 20px;
   }
-  :where(html:not(.desktop-proportional)) .dashboard-goal .progress {
+  .dashboard-goal .progress {
     width: 20%;
   }
-  :where(html:not(.desktop-proportional)) .feature-row {
+  .feature-row {
     gap: 12px;
     margin-top: 30px;
   }
-  :where(html:not(.desktop-proportional)) .feature-row > div {
+  .feature-row > div {
     padding: 0 10px 0 0;
   }
-  :where(html:not(.desktop-proportional)) .feature-row b {
+  .feature-row b {
     font-size: 10px;
     line-height: 1.5;
     display: block;
   }
-  :where(html:not(.desktop-proportional)) .feature-row p {
+  .feature-row p {
     font-size: 8px;
   }
-  :where(html:not(.desktop-proportional)) .split {
+  .split {
     grid-template-columns: 1fr;
     gap: 35px;
   }
-  :where(html:not(.desktop-proportional)) .section-copy h2 {
+  .section-copy h2 {
     font-size: 54px;
     margin-bottom: 24px;
   }
-  :where(html:not(.desktop-proportional)) .section-copy > p {
+  .section-copy > p {
     max-width: 330px;
   }
-  :where(html:not(.desktop-proportional)) .exchange-panel {
+  .exchange-panel {
     width: 100%;
     max-width: none;
     padding: 25px;
   }
-  :where(html:not(.desktop-proportional)) .exchange-field input,:where(html:not(.desktop-proportional)) .exchange-field output {
+  .exchange-field input,
+  .exchange-field output {
     font-size: 30px;
   }
-  :where(html:not(.desktop-proportional)) .rate {
+  .rate {
     flex-direction: row;
   }
-  :where(html:not(.desktop-proportional)) .center-heading h2 {
+  .center-heading h2 {
     font-size: 49px;
   }
-  :where(html:not(.desktop-proportional)) .center-heading > p {
+  .center-heading > p {
     font-size: 12px;
     max-width: 320px;
   }
-  :where(html:not(.desktop-proportional)) .cards-section {
+  .cards-section {
     padding-bottom: 30px;
   }
-  :where(html:not(.desktop-proportional)) .card-stage {
+  .card-stage {
     padding-top: 5px;
   }
-  :where(html:not(.desktop-proportional)) .payment-card {
+  .payment-card {
     width: 300px;
     height: 190px;
     padding: 20px 23px;
   }
-  :where(html:not(.desktop-proportional)) .card-brand {
+  .card-brand {
     font-size: 27px;
   }
-  :where(html:not(.desktop-proportional)) .chip {
+  .chip {
     font-size: 27px;
     margin-top: 15px;
     line-height: 24px;
   }
-  :where(html:not(.desktop-proportional)) .card-detail {
+  .card-detail {
     margin-top: 20px;
   }
-  :where(html:not(.desktop-proportional)) .card-detail > span {
+  .card-detail > span {
     font-size: 7px;
   }
-  :where(html:not(.desktop-proportional)) .card-detail small {
+  .card-detail small {
     font-size: 6px;
     margin-top: 6px;
   }
-  :where(html:not(.desktop-proportional)) .card-detail > b {
+  .card-detail > b {
     font-size: 22px;
   }
-  :where(html:not(.desktop-proportional)) .virtual-label {
+  .virtual-label {
     top: 75px;
     font-size: 7px;
   }
-  :where(html:not(.desktop-proportional)) .card-shadow {
+  .card-shadow {
     width: 240px;
     margin: 30px auto 10px;
   }
-  :where(html:not(.desktop-proportional)) .card-controls {
+  .card-controls {
     flex-direction: column;
     gap: 10px;
     margin-top: 15px;
   }
-  :where(html:not(.desktop-proportional)) .finish-options {
+  .finish-options {
     gap: 24px;
   }
-  :where(html:not(.desktop-proportional)) .finish-options button {
+  .finish-options button {
     font-size: 10px;
   }
-  :where(html:not(.desktop-proportional)) .cards-experience > .fine {
+  .cards-experience > .fine {
     font-size: 8px;
   }
-  :where(html:not(.desktop-proportional)) .card-footnote {
+  .card-footnote {
     font-size: 6px;
     gap: 18px;
     line-height: 1.8;
     margin-top: 35px;
   }
-  :where(html:not(.desktop-proportional)) .goal-grid {
+  .goal-grid {
     grid-template-columns: 1fr;
     gap: 12px;
   }
-  :where(html:not(.desktop-proportional)) .goal-card {
+  .goal-card {
     padding: 22px;
     display: grid;
     grid-template-columns: 40px 1fr;
     gap: 7px 12px;
   }
-  :where(html:not(.desktop-proportional)) .goal-icon {
+  .goal-icon {
     grid-row: 1/4;
     font-size: 30px;
     margin: 0;
     align-self: center;
   }
-  :where(html:not(.desktop-proportional)) .goal-card > small {
+  .goal-card > small {
     grid-column: 2;
     font-size: 9px;
   }
-  :where(html:not(.desktop-proportional)) .goal-card h3 {
+  .goal-card h3 {
     grid-column: 2;
     font-size: 23px;
     margin: 0 0 8px;
   }
-  :where(html:not(.desktop-proportional)) .goal-card .row-between {
+  .goal-card .row-between {
     grid-column: 2;
   }
-  :where(html:not(.desktop-proportional)) .goal-card .progress {
+  .goal-card .progress {
     grid-column: 2;
     margin-top: 4px;
   }
-  :where(html:not(.desktop-proportional)) .savings-calculator {
+  .savings-calculator {
     grid-template-columns: 1fr;
     gap: 25px;
     margin-top: 35px;
     padding-top: 30px;
   }
-  :where(html:not(.desktop-proportional)) .savings-calculator h3 {
+  .savings-calculator h3 {
     font-size: 32px;
   }
-  :where(html:not(.desktop-proportional)) .security-ui {
+  .security-ui {
     padding: 22px;
   }
-  :where(html:not(.desktop-proportional)) .security-controls b {
+  .security-controls b {
     font-size: 10px;
   }
-  :where(html:not(.desktop-proportional)) .security-controls small {
+  .security-controls small {
     font-size: 8px;
   }
-  :where(html:not(.desktop-proportional)) .security-note {
+  .security-note {
     margin-top: 25px;
   }
-  :where(html:not(.desktop-proportional)) .investment-panel {
+  .investment-panel {
     padding: 25px 20px;
   }
-  :where(html:not(.desktop-proportional)) .portfolio-value {
+  .portfolio-value {
     font-size: 38px;
   }
-  :where(html:not(.desktop-proportional)) .investment-panel .chart {
+  .investment-panel .chart {
     height: 200px;
   }
-  :where(html:not(.desktop-proportional)) .asset-grid {
+  .asset-grid {
     grid-template-columns: 1fr;
     gap: 18px;
     margin-top: 25px;
   }
-  :where(html:not(.desktop-proportional)) .asset-grid > div {
+  .asset-grid > div {
     padding-bottom: 12px;
     border-bottom: 1px solid #ffffff0c;
   }
-  :where(html:not(.desktop-proportional)) .plan-grid {
+  .plan-grid {
     grid-template-columns: 1fr 1fr;
     gap: 12px;
   }
-  :where(html:not(.desktop-proportional)) .plan {
+  .plan {
     padding: 21px 15px;
   }
-  :where(html:not(.desktop-proportional)) .plan h3 {
+  .plan h3 {
     font-size: 20px;
   }
-  :where(html:not(.desktop-proportional)) .plan > .row-between {
+  .plan > .row-between {
     align-items: start;
     flex-direction: column;
     gap: 6px;
     min-height: 42px;
   }
-  :where(html:not(.desktop-proportional)) .plan p {
+  .plan p {
     font-size: 9px;
     margin: 8px 0 20px;
   }
-  :where(html:not(.desktop-proportional)) .plan-price {
+  .plan-price {
     font-size: 34px;
   }
-  :where(html:not(.desktop-proportional)) .plan-price span {
+  .plan-price span {
     font-size: 8px;
   }
-  :where(html:not(.desktop-proportional)) .plan > small {
+  .plan > small {
     font-size: 7px;
     min-height: 20px;
     margin-bottom: 15px;
   }
-  :where(html:not(.desktop-proportional)) .plan .button {
+  .plan .button {
     font-size: 8px;
     padding: 12px 8px;
     gap: 7px;
   }
-  :where(html:not(.desktop-proportional)) .plan li {
+  .plan li {
     font-size: 8px;
     align-items: start;
     gap: 6px;
     line-height: 1.4;
   }
-  :where(html:not(.desktop-proportional)) .plan li svg {
+  .plan li svg {
     width: 12px;
     flex-shrink: 0;
   }
-  :where(html:not(.desktop-proportional)) .pricing-switch {
+  .pricing-switch {
     margin-bottom: 25px;
   }
-  :where(html:not(.desktop-proportional)) .plan-disclaimer {
+  .plan-disclaimer {
     font-size: 8px;
   }
-  :where(html:not(.desktop-proportional)) .final-cta {
+  .final-cta {
     padding: 80px 6% 35px;
   }
-  :where(html:not(.desktop-proportional)) .final-cta h2 {
+  .final-cta h2 {
     font-size: 44px;
   }
-  :where(html:not(.desktop-proportional)) .final-cta p {
+  .final-cta p {
     font-size: 11px;
     max-width: 250px;
     margin: 24px auto;
   }
-  :where(html:not(.desktop-proportional)) .final-cta .eyebrow {
+  .final-cta .eyebrow {
     font-size: 7px;
   }
-  :where(html:not(.desktop-proportional)) .cta-bottom {
+  .cta-bottom {
     font-size: 6px;
     margin-top: 50px;
   }
-  :where(html:not(.desktop-proportional)) .footer-top {
+  .footer-top {
     gap: 24px 15px;
   }
-  :where(html:not(.desktop-proportional)) .footer-top > div > b {
+  .footer-top > div > b {
     font-size: 10px;
   }
-  :where(html:not(.desktop-proportional)) .footer-top > div > a:not(.brand) {
+  .footer-top > div > a:not(.brand) {
     font-size: 9px;
     line-height: 1.6;
   }
-  :where(html:not(.desktop-proportional)) .footer-top p {
+  .footer-top p {
     font-size: 10px;
   }
-  :where(html:not(.desktop-proportional)) .legal {
+  .legal {
     margin-top: 30px;
     padding: 25px 0;
   }
-  :where(html:not(.desktop-proportional)) .legal p {
+  .legal p {
     font-size: 8px;
   }
-  :where(html:not(.desktop-proportional)) .footer-bottom {
+  .footer-bottom {
     font-size: 7px;
     padding-top: 20px;
   }
-  :where(html:not(.desktop-proportional)) .demo-modal {
+  .demo-modal {
     padding: 35px 27px;
   }
-  :where(html:not(.desktop-proportional)) .demo-modal h3 {
+  .demo-modal h3 {
     font-size: 32px;
   }
 }
@@ -2511,7 +2514,7 @@ footer {
   overflow-wrap: anywhere;
 }
 @media (max-width: 1100px) {
-  :where(html:not(.desktop-proportional)) .plan-grid {
+  .plan-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
