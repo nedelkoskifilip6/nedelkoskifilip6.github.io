@@ -412,3 +412,13 @@ html.stable-google-viewport.google-contained-scroll:not(.motion-lite) .opening-p
   .hero-description p { font-size: 18px; }
   .hero-description .button { min-height: 44px; padding: 13px 20px; }
 }
+
+@media (min-width: 901px) {
+  html:not(.stable-google-viewport) .site-footer > .footer-bottom {
+    font-size: 10px;
+  }
+
+  html:not(.stable-google-viewport) .site-footer > .footer-bottom > a {
+    font-size: 12px;
+  }
+}
