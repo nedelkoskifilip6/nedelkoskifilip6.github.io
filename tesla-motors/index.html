@@ -383,14 +383,17 @@ html,body{background:#090c10}
 }
 </style>
 <style id="desktop-hero-reference-edge">
-@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+.hero-stage[data-astro-cid-j7pv25f6]::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("/tesla-motors/hero-window-profile-v3.svg") center 57% / cover no-repeat;
+}
+@media (max-width: 760px) {
   .hero-stage[data-astro-cid-j7pv25f6]::after {
-    content: "";
-    display: block;
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: url("/tesla-motors/hero-window-profile-v3.svg") center 57% / cover no-repeat;
+    background-position: 68% center;
   }
 }
 </style>
