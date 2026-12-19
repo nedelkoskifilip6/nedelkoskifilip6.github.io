@@ -413,48 +413,6 @@ html,body{background:#090c10}
   #case-study-title .case-title-desktop-break { display: inline; }
 }
 </style>
-
-<style id="desktop-hero-framing">
-@media (min-width: 761px) {
-  /* Match the MacBook's 1408 × 829 opening crop within each desktop window. */
-  html:not(.stable-google-viewport) .hero-stage[data-astro-cid-j7pv25f6] {
-    container-type: size;
-    --hero-frame-width: min(100cqw, calc(100cqh * 1408 / 829));
-    --hero-frame-height: min(100cqh, calc(100cqw * 829 / 1408));
-    --hero-feather-x: min(64px, calc((100cqw - var(--hero-frame-width)) / 2));
-    --hero-feather-y: min(64px, calc((100cqh - var(--hero-frame-height)) / 2));
-  }
-
-  html:not(.stable-google-viewport) .hero-stage[data-astro-cid-j7pv25f6] > img {
-    position: absolute;
-    inset: 0;
-    width: var(--hero-frame-width);
-    height: var(--hero-frame-height);
-    margin: auto;
-    mask-image:
-      linear-gradient(90deg, transparent, #000 var(--hero-feather-x), #000 calc(100% - var(--hero-feather-x)), transparent),
-      linear-gradient(180deg, transparent, #000 var(--hero-feather-y), #000 calc(100% - var(--hero-feather-y)), transparent);
-    mask-composite: intersect;
-  }
-
-  html:not(.stable-google-viewport) .hero-stage[data-astro-cid-j7pv25f6]::after {
-    content: '';
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: url("/tesla-motors/Cybertruck_95.jpg") center 57% / 100% 100% no-repeat;
-    filter: blur(24px) brightness(.92);
-    mask:
-      linear-gradient(#000 0 0),
-      linear-gradient(#000 0 0) center /
-        calc(var(--hero-frame-width) - 2 * var(--hero-feather-x))
-        calc(var(--hero-frame-height) - 2 * var(--hero-feather-y)) no-repeat;
-    mask-composite: exclude;
-  }
-}
-</style>
 </head> <body data-astro-cid-j7pv25f6 data-astro-cid-j7pv25f6> <header class="site-header" data-astro-cid-j7pv25f6 data-astro-cid-j7pv25f6> <a class="brand" href="#top" aria-label="Tesla home" data-astro-cid-j7pv25f6 data-astro-cid-j7pv25f6><img src="/tesla-motors/brand/tesla-wordmark.svg" alt="Tesla" data-astro-cid-j7pv25f6 data-astro-cid-j7pv25f6></a> <nav aria-label="Main navigation" data-astro-cid-j7pv25f6 data-astro-cid-j7pv25f6> <a href="#project" data-astro-cid-j7pv25f6 data-astro-cid-j7pv25f6>Project</a> <a href="#vision" data-astro-cid-j7pv25f6 data-astro-cid-j7pv25f6>Vision</a> <a href="#technology" data-astro-cid-j7pv25f6 data-astro-cid-j7pv25f6>Technology</a> <a href="#journey" data-astro-cid-j7pv25f6 data-astro-cid-j7pv25f6>Journey</a> </nav> <a class="header-cta" href="#discover" data-astro-cid-j7pv25f6 data-astro-cid-j7pv25f6>Discover Tesla</a> </header> <main id="top" data-astro-cid-j7pv25f6 data-astro-cid-j7pv25f6> <section class="hero" aria-labelledby="hero-title" data-astro-cid-j7pv25f6 data-astro-cid-j7pv25f6> <div class="hero-shade" aria-hidden="true" data-astro-cid-j7pv25f6 data-astro-cid-j7pv25f6></div> <div class="hero-stage" aria-hidden="true" data-astro-cid-j7pv25f6 data-astro-cid-j7pv25f6><img src="/tesla-motors/Cybertruck_95.jpg" alt="" width="4000" height="2667" loading="eager" fetchpriority="high" decoding="sync" data-astro-cid-j7pv25f6 data-astro-cid-j7pv25f6><img class="hero-window-profile" src="/tesla-motors/hero-window-profile-v5.svg" alt="" aria-hidden="true" width="4000" height="2667" loading="eager" fetchpriority="high" decoding="async" data-astro-cid-j7pv25f6><span class="hero-stage-light" data-astro-cid-j7pv25f6 data-astro-cid-j7pv25f6></span><span class="hero-stage-floor" data-astro-cid-j7pv25f6 data-astro-cid-j7pv25f6></span></div><script>(() => {
   const stage = document.currentScript.previousElementSibling;
   if (!stage || !stage.classList.contains("hero-stage")) return;

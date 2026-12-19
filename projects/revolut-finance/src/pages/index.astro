@@ -122,36 +122,6 @@ html.stable-google-viewport .hero {
 <meta name="twitter:image" content={socialImage}/>
 <meta name="twitter:image:alt" content={socialImageAlt}/>
 <title>Revolut Finance — Banking &amp; Beyond</title>
-
-<style id="desktop-hero-framing" is:inline>
-@media (min-width: 601px) {
-  /* Match the MacBook's 1408 × 829 opening crop within each desktop window. */
-  html:not(.stable-google-viewport) .hero > .hero-photograph {
-    container-type: size;
-    --hero-frame-width: min(100cqw, calc(100cqh * 1408 / 829));
-    --hero-frame-height: min(100cqh, calc(100cqw * 829 / 1408));
-    --hero-feather-x: min(64px, calc((100cqw - var(--hero-frame-width)) / 2));
-    --hero-feather-y: min(64px, calc((100cqh - var(--hero-frame-height)) / 2));
-  }
-
-  html:not(.stable-google-viewport) .hero > .hero-photograph {
-    background: linear-gradient(#092e3833, #092e3833), var(--hero-preview-desktop) center / 100% 100% no-repeat;
-  }
-
-  html:not(.stable-google-viewport) .hero > .hero-photograph::before,
-  html:not(.stable-google-viewport) .hero > .hero-photograph > .hero-photo {
-    position: absolute;
-    inset: 0;
-    width: var(--hero-frame-width);
-    height: calc(var(--hero-frame-height) * 1.06);
-    margin: auto;
-    mask-image:
-      linear-gradient(90deg, transparent, #000 var(--hero-feather-x), #000 calc(100% - var(--hero-feather-x)), transparent),
-      linear-gradient(180deg, transparent, #000 var(--hero-feather-y), #000 calc(100% - var(--hero-feather-y)), transparent);
-    mask-composite: intersect;
-  }
-}
-</style>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
