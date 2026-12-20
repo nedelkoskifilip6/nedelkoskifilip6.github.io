@@ -418,44 +418,41 @@ html,body{background:#090c10}
 @media (max-width: 760px) {
   #case-study-title {
     white-space: nowrap;
-    font-size: min(17.7vw, 135px);
-    margin-left: -1.5vw;
+    font-size: clamp(32px, 11.2vw, 72px);
   }
   #case-study-title .case-title-desktop-break { display: inline; }
 
-  #technology .feature-list {
-    margin-inline: -3.5vw;
-    gap: 0 !important;
-  }
+  #technology .feature-list { gap: 0 !important; }
   #technology .feature-card {
     box-sizing: border-box;
-    grid-template-columns: 8% minmax(0, 1fr) 27%;
+    grid-template-columns: 7% minmax(0, 1fr) 26%;
     column-gap: 3%;
     align-items: center;
-    min-height: clamp(66px, 20.5vw, 158px) !important;
+    min-height: clamp(96px, 28vw, 200px) !important;
     margin-bottom: 0 !important;
-    padding: clamp(8px, 2.4vw, 18px) clamp(10px, 3.2vw, 24px) !important;
-    border-radius: clamp(5px, 1.5vw, 12px) !important;
-    border-color: rgba(210, 220, 230, .28) !important;
+    padding: clamp(12px, 3.7vw, 26px) !important;
+    border-radius: clamp(8px, 2.1vw, 17px) !important;
   }
-  #technology .feature-number { font-size: clamp(9px, 1.9vw, 15px); }
-  #technology .feature-copy h3,
-  #technology .feature-metric strong {
-    font-size: clamp(11px, 3.7vw, 21px);
-    line-height: 1.2;
+  #technology .feature-number { font-size: clamp(9px, 2.4vw, 16px); }
+  #technology .feature-copy h3 {
+    font-size: clamp(11px, 3.4vw, 21px);
+    margin: 0 0 clamp(5px, 1.5vw, 11px);
   }
-  #technology .feature-copy h3 { margin: 0 0 clamp(4px, 1.1vw, 8px); }
-  #technology .feature-copy p,
-  #technology .feature-metric span {
-    font-size: clamp(7px, 2.1vw, 14px);
-    line-height: 1.35;
+  #technology .feature-copy p {
+    font-size: clamp(10px, 2.7vw, 16px);
+    line-height: 1.45;
     max-width: none;
   }
-  #technology .feature-metric span { white-space: nowrap; }
   #technology .feature-metric {
     min-width: 0;
-    gap: clamp(3px, .8vw, 6px);
+    gap: clamp(3px, 1vw, 7px);
     text-align: right;
+  }
+  #technology .feature-metric strong { font-size: clamp(10px, 2.65vw, 18px); }
+  #technology .feature-metric span {
+    max-width: none;
+    font-size: clamp(8px, 2.25vw, 14px);
+    line-height: 1.35;
   }
 }
 </style>
