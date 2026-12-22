@@ -1,33 +1,13 @@
-const desktopNavigation = [...document.querySelectorAll('.site-header a[href^="#"]')].map((link) => ({
+const navigation = [...document.querySelectorAll('.site-header a[href^="#"]')].map((link) => ({
   link,
   section: document.querySelector(link.hash),
 }));
-const home = desktopNavigation[0];
-const contact = desktopNavigation.at(-1);
-const desktopSections = desktopNavigation.slice(1, -1);
-const mobileSections = ['#about', '#services', '#vision', '#work'].map((hash) =>
-  desktopSections.find(({ link }) => link.hash === hash)
-);
-const mobileLayout = window.matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)');
+const home = navigation[0];
+const contact = navigation.at(-1);
 const siteNav = document.querySelector('.site-nav');
 
-let navigation = desktopNavigation;
 let currentLink = home.link;
 let frame = 0;
-
-function updateSectionOrder() {
-  const sections = mobileLayout.matches ? mobileSections : desktopSections;
-  const focused = document.activeElement;
-
-  for (const { link, section } of sections) {
-    siteNav.append(link);
-    contact.section.before(section);
-  }
-
-  navigation = [home, ...sections, contact];
-  if (focused && focused !== document.activeElement) focused.focus({ preventScroll: true });
-  queueCurrentLinkUpdate();
-}
 
 function updateCurrentLink() {
   frame = 0;
@@ -62,6 +42,4 @@ window.addEventListener('scroll', queueCurrentLinkUpdate, { passive: true });
 window.addEventListener('resize', queueCurrentLinkUpdate);
 window.addEventListener('hashchange', queueCurrentLinkUpdate);
 window.addEventListener('pageshow', queueCurrentLinkUpdate);
-mobileLayout.addEventListener('change', updateSectionOrder);
-if (mobileLayout.matches) updateSectionOrder();
-else queueCurrentLinkUpdate();
+queueCurrentLinkUpdate();
