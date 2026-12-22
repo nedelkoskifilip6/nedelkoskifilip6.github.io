@@ -8,14 +8,15 @@ let frame = 0;
 
 function updateCurrentLink() {
   frame = 0;
-  const readingLine = Math.max(130, window.innerHeight * 0.3);
+  const atTop = window.scrollY <= 1;
+  const readingLine = atTop ? 0 : Math.max(130, window.innerHeight * 0.3);
   let current = navigation[0];
 
   for (const item of navigation.slice(1)) {
     if (item.section.getBoundingClientRect().top <= readingLine) current = item;
   }
 
-  const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const atPageEnd = !atTop && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
   if (atPageEnd) {
     const requested = navigation.find(({ link }) => link.hash === window.location.hash);
     const isRequestedVisible = requested?.section.getBoundingClientRect().top < window.innerHeight * 0.75;
