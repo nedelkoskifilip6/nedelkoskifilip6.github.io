@@ -1,4 +1,4 @@
-const navigation = [...document.querySelectorAll('.site-nav a, .header-contact')].map((link) => ({
+const navigation = [...document.querySelectorAll('.site-header a[href^="#"]')].map((link) => ({
   link,
   section: document.querySelector(link.hash),
 }));
