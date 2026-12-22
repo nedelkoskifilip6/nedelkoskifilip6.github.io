@@ -5,7 +5,7 @@ const desktopNavigation = [...document.querySelectorAll('.site-header a[href^="#
 const home = desktopNavigation[0];
 const contact = desktopNavigation.at(-1);
 const desktopSections = desktopNavigation.slice(1, -1);
-const mobileSections = ['#about', '#vision', '#services', '#work'].map((hash) =>
+const mobileSections = ['#about', '#services', '#vision', '#work'].map((hash) =>
   desktopSections.find(({ link }) => link.hash === hash)
 );
 const mobileLayout = window.matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)');
