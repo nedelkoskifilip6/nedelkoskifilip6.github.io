@@ -20,7 +20,7 @@
 }
 
 :root {
-  --navy: #040420;
+  --navy: #020121;
   --ink: #fff;
   --muted: #e7e2f4;
   --cyan: #05e1ff;
@@ -39,7 +39,7 @@ body {
   position: relative;
   isolation: isolate;
   margin: 0;
-  background: linear-gradient(var(--navy), #03031f 426px);
+  background: linear-gradient(var(--navy), #020120 426px);
   color: var(--ink);
   font: 400 1rem / 1.5 "DM Sans", Arial, sans-serif;
   -webkit-text-size-adjust: 100%;
@@ -66,35 +66,30 @@ h1, h2, h3, p { margin: 0; }
 .skip-link:focus { translate: 0; }
 
 .scene {
-  --arc-scale: clamp(0.7px, 0.078125vw, 1px);
-  --diffuse-position: 29% 45px;
+  --diffuse-position: 28% 65px;
   position: absolute;
   z-index: -1;
   inset: 0 0 auto;
   height: 800px;
   overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(ellipse 445px 470px at var(--diffuse-position),
-    #2b0262 0 4%, #1e024b 23%, #18023f 31%, #100235 48%, #0b032c 66%, transparent 93%);
-}
-
-.scene::before,
-.scene::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+  background: radial-gradient(ellipse 470px 430px at var(--diffuse-position),
+    #250163 0 5%, #1c0152 23%, #180149 31%, #140142 48%, #0d0137 66%, transparent 95%),
+    radial-gradient(ellipse 780px 600px at 28% 80px, #0a0134, transparent);
 }
 
 .scene::before {
+  content: "";
+  position: absolute;
   inset: -115px auto auto -48px;
   width: 270px;
   height: 655px;
   transform: rotate(-36deg);
   background-image: radial-gradient(ellipse 20% 13% at 65% 22%,
-    #8804ff 0 25%, #6502e8 50%, transparent 90%),
+    #7508ff 0 25%, #5506e8 50%, transparent 90%),
     radial-gradient(ellipse 23% 56% at 50% 46%,
-    #7102ff, #7e03ff 18%, #8a04ff 36%, #6502d8 48%, #3c0196 61%, #1e004d 74%, transparent 95%),
-    radial-gradient(ellipse 42% 44% at 43% 53%, #4b00a8 8%, #2f006d 53%, transparent);
+    #5b05ff, #6a06ff 18%, #7906ff 36%, #5304dc 48%, #330399 61%, #1b0152 74%, transparent 95%),
+    radial-gradient(ellipse 42% 44% at 43% 53%, #3d01ad 8%, #240170 53%, transparent);
   background-size: 190px 655px;
   background-position: center;
   background-repeat: no-repeat;
@@ -109,21 +104,6 @@ h1, h2, h3, p { margin: 0; }
     rgb(0 0 0 / 19%) 77%, rgb(0 0 0 / 12%) 82%, rgb(0 0 0 / 7%) 88%, transparent 98%);
 }
 
-.scene::after {
-  --arc-fade: linear-gradient(#000 150px, rgb(0 0 0 / 94%) 175px, rgb(0 0 0 / 80%) 200px,
-    rgb(0 0 0 / 61%) 225px, rgb(0 0 0 / 45%) 250px, rgb(0 0 0 / 28%) 275px,
-    rgb(0 0 0 / 18%) 300px, rgb(0 0 0 / 12%) 325px, rgb(0 0 0 / 6%) 350px, transparent 418px);
-  --arc-interior-fade: radial-gradient(ellipse 64px 170px at 100% 250px,
-    rgb(0 0 0 / 27%) 0 12%, rgb(0 0 0 / 16%) 43%, rgb(0 0 0 / 6.5%) 75%, transparent);
-  background: radial-gradient(circle calc(380 * var(--arc-scale)) at calc(100% + 308 * var(--arc-scale)) calc(232 * var(--arc-scale)),
-    #201653 48%, #4f34a4 70%, #6a3bad 82%, #8444d0 86%, #9e40d4 91%, #b82fba 94%, #de177f 96%,
-    #f70670 98%, #ff046b 99.8%, #ff046b 100.4%, rgb(240 2 87 / 78%) 102%, rgb(250 0 79 / 18%) 105%, transparent 110%);
-  -webkit-mask-image: var(--arc-fade), var(--arc-interior-fade);
-  mask-image: var(--arc-fade), var(--arc-interior-fade);
-  -webkit-mask-composite: source-over;
-  mask-composite: add;
-}
-
 .site-header {
   position: sticky;
   top: 0;
@@ -134,13 +114,12 @@ h1, h2, h3, p { margin: 0; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  min-height: 64px;
+  min-height: 72px;
   padding-inline: 28px;
   border-bottom: 1px solid rgb(220 230 242 / 15%);
-  background: linear-gradient(100deg, rgb(46 65 86 / 64%), rgb(56 77 101 / 54%) 50%, rgb(46 65 86 / 64%));
-  box-shadow: 0 12px 36px rgb(0 0 0 / 22%);
-  -webkit-backdrop-filter: blur(18px) saturate(125%);
-  backdrop-filter: blur(18px) saturate(125%);
+  background: rgb(17 16 20 / 92%);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   color: #f0f3f6;
   font: 500 11px / 1 Manrope, "DM Sans", sans-serif;
   letter-spacing: 0.04em;
@@ -445,7 +424,6 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 720px) {
   .scene { --diffuse-position: 30% 45px; height: 750px; }
   .scene::before { left: -107px; opacity: 0.75; }
-  .scene::after { opacity: 0.8; transform: translateX(22px); }
   .hero { padding-top: 64px; }
   .hero-copy { padding: 0; }
   .hero h1 { --hero-title-size: clamp(40px, 12.4vw, 60px); top: 0; letter-spacing: -0.033em; }
@@ -471,7 +449,6 @@ h1, h2, h3, p { margin: 0; }
   .header-inner {
     grid-template-columns: auto minmax(0, 1fr);
     column-gap: 10px;
-    min-height: 72px;
     padding-inline: clamp(12px, 4.6vw, 24px);
     font-size: clamp(11px, 2.85vw, 12px);
   }
