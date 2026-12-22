@@ -173,9 +173,10 @@ h1, h2, h3, p { margin: 0; }
 .hero-copy { padding-inline-start: 35px; }
 
 .hero h1 {
+  --hero-title-size: clamp(44px, 6.8vw, 87px);
   position: relative;
   top: 6px;
-  font: 800 clamp(44px, 6.8vw, 87px) / 1.06 Poppins, "DM Sans", sans-serif;
+  font: 800 var(--hero-title-size) / 1.06 Poppins, "DM Sans", sans-serif;
   letter-spacing: -0.006em;
 }
 
@@ -429,7 +430,7 @@ h1, h2, h3, p { margin: 0; }
   .scene::after { opacity: 0.8; transform: translateX(44px); }
   .hero { padding-top: 64px; }
   .hero-copy { padding: 0; }
-  .hero h1 { top: 0; font-size: clamp(40px, 12.4vw, 60px); letter-spacing: -0.033em; }
+  .hero h1 { --hero-title-size: clamp(40px, 12.4vw, 60px); top: 0; letter-spacing: -0.033em; }
   .hero p { margin: 12px auto 0; max-width: 455px; font-size: clamp(16px, 3.4vw, 20px); line-height: 1.4; text-wrap: balance; }
   .hero-actions { gap: 12px; margin-top: 28px; }
   .hero-actions .button { width: min(50%, 208px); padding-inline: 12px; }
@@ -440,6 +441,7 @@ h1, h2, h3, p { margin: 0; }
 }
 
 @media (max-width: 720px), (hover: none) and (pointer: coarse) and (max-height: 540px) {
+  .hero h1 { font-size: calc(var(--hero-title-size) * 1.125); }
   .hero h1 span { display: block; }
   .services-section .section-heading {
     font-size: clamp(15px, 5.65vw, 30px);
