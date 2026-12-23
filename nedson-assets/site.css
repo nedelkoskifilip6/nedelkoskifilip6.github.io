@@ -518,7 +518,6 @@ h1, h2, h3, p { margin: 0; }
 }
 
 @media (max-width: 767px), (hover: none) and (pointer: coarse) {
-  .about-section > p { text-align: left; word-spacing: normal; }
   .header-inner {
     position: relative;
     isolation: isolate;
