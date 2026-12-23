@@ -259,14 +259,13 @@ h1, h2, h3, p { margin: 0; }
 }
 
 .hero-actions .button {
-  width: 153.6px;
-  min-height: 36.8px;
-  padding: 7.2px 12.8px;
-  border-width: 1.2px;
-  border-radius: 9.6px;
-  font-size: 13.6px;
+  width: 176px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-width: 1.5px;
+  border-radius: 12px;
+  font-size: 15.5px;
 }
-.hero-actions > :last-child { width: 152px; }
 .button-primary { background: var(--cyan-solid); border-color: var(--cyan-solid); box-shadow: none; color: #05091b; }
 
 .section-shell { width: min(100% - 2 * clamp(24px, 5.47vw, 70px), 1140px); margin-inline: auto; }
@@ -502,7 +501,7 @@ h1, h2, h3, p { margin: 0; }
   .hero h1 { --hero-title-size: clamp(40px, 12.4vw, 60px); top: 0; letter-spacing: -0.033em; }
   .hero p { margin: 12px auto 0; max-width: 455px; font-size: clamp(16px, 3.4vw, 20px); line-height: 1.4; text-wrap: balance; }
   .hero-actions { gap: 12px; margin-top: 28px; }
-  .hero-actions .button { width: min(36.8%, 147.2px); min-height: 35.2px; padding-inline: 4.8px; }
+  .hero-actions .button { width: min(42%, 170px); min-height: 40px; padding-inline: 6px; }
   .services-section { padding-top: 82px; padding-bottom: 36px; }
   .service-grid { grid-template-columns: 1fr; grid-auto-rows: 1fr; max-width: 480px; gap: 14px; margin: 26px auto 0; }
   .service-card { min-height: 168px; padding: 22px 23px; }
@@ -567,7 +566,7 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 480px) {
   .section-shell { width: calc(100% - 36px); }
   .hero { padding-inline: 16px; }
-  .hero-actions .button { font-size: 11.2px; }
+  .hero-actions .button { font-size: 13px; }
   .contact-section .section-heading { font-size: clamp(18px, 6.1vw, 29px); }
   .work-grid { grid-template-columns: 1fr; gap: 12px; }
   .work-card { min-height: 110px; }
