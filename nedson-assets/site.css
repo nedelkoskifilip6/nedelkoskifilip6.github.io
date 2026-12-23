@@ -419,6 +419,13 @@ h1, h2, h3, p { margin: 0; }
 .about-section > p,
 .vision-section > p { text-align: justify; }
 
+.about-section > p {
+  text-align-last: start;
+  word-spacing: normal;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
 .contact-section .section-heading { white-space: nowrap; }
 
 .work-grid {
