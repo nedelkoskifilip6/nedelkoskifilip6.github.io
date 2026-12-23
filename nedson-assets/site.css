@@ -449,12 +449,24 @@ h1, h2, h3, p { margin: 0; }
 
 .footer-content { display: flex; justify-content: space-between; gap: 16px; padding-block: 28px; color: var(--muted); font-size: 14px; }
 
+.legal-notice {
+  padding-block: 28px 36px;
+  border-top: 1px solid rgb(166 149 212 / 21%);
+  color: #b7b1c8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.legal-notice h2 { color: var(--muted); font-size: 14px; font-weight: 700; }
+.legal-notice p { max-width: 100ch; margin-top: 10px; }
+.legal-notice a { overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
+
 @media (hover: hover) {
   .site-nav a:hover, .header-contact:hover { color: var(--cyan); }
   .button-primary:hover { background: #66edff; border-color: #66edff; }
   .button-outline:hover { background: rgb(139 114 201 / 22%); border-color: #fff; }
   .work-card:hover, .service-card:hover { transform: translateY(-3px); }
-  .contact-phone:hover, .footer-content a:hover { color: var(--cyan); }
+  .contact-phone:hover, .footer-content a:hover, .legal-notice a:hover { color: var(--cyan); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
