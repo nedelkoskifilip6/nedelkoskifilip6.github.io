@@ -381,6 +381,11 @@ h1, h2, h3, p { margin: 0; }
   line-height: 1.65;
 }
 
+.about-section > p,
+.vision-section > p { text-align: justify; }
+
+.contact-section .section-heading { white-space: nowrap; }
+
 .work-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -484,6 +489,7 @@ h1, h2, h3, p { margin: 0; }
   .section-shell { width: calc(100% - 36px); }
   .hero { padding-inline: 16px; }
   .hero-actions .button { font-size: 14px; }
+  .contact-section .section-heading { font-size: clamp(18px, 6.1vw, 29px); }
   .work-grid { grid-template-columns: 1fr; gap: 12px; }
   .work-card { min-height: 110px; }
 }
