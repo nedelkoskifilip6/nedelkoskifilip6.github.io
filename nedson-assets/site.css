@@ -496,7 +496,7 @@ h1, h2, h3, p { margin: 0; }
 @media (width > 720px) and (any-hover: hover), (width > 720px) and (height > 540px) {
   main { --hero-offset: clamp(38px, 7.4vh, 68px); }
   .hero { padding-top: calc(78px + var(--hero-offset)); }
-  .hero h1 { font-size: clamp(51px, 8.1vw, 106px); }
+  .hero h1 { font-size: clamp(61.2px, 9.72vw, 127.2px); }
   .services-section { padding-top: calc(93px - var(--hero-offset)); }
 }
 
