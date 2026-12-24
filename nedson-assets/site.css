@@ -514,6 +514,7 @@ h1, h2, h3, p { margin: 0; }
   .service-grid { grid-template-columns: 1fr; grid-auto-rows: 1fr; max-width: 480px; gap: 14px; margin: 26px auto 0; }
   .service-card { min-height: 168px; padding: 22px 23px; }
   .service-card h3 { font-size: 22px; }
+  .vision-section > p { font-size: 16px; }
 }
 
 @media (max-width: 720px), (hover: none) and (pointer: coarse) and (max-height: 540px) {
